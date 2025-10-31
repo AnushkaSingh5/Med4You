@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>AMRI HOSPITAL</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.nirujahealthtech.com/wp-content/uploads/2019/09/AMRI-mukundapur.jpg'); 
+            background-size: cover; 
+            background-position: center center; 
+            background-attachment: fixed; 
+            background-repeat: no-repeat; 
+            opacity: 0.4; 
+            z-index: -1; 
+        }
+        #content {
+            position: relative;
+            z-index: 1;
+            color: white; 
+            padding: 20px;
+        }
+
+        html, body {
+            overflow-x: hidden; 
+        }
+        #start-booking-btn {
+            margin-top: 250px;
+            margin-left: 250px;
+            height: 60px;
+            width: 200px;
+            font-size: 18px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .left-section {
+            width: 40%;
+            padding-right: 20px;
+        }
+
+        .right-section {
+            width: 60%;
+            padding-left: 20px;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            color:#021120;
+            font-size:30px;
+        }
+        h1{
+            text-decoration: underline;
+            font-size: 35px;
+        }
+        .doctor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .doctor-card {
+            background-color: #41474b;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .doctor-card img {
+            width: 120px; 
+            height: 120px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+   
+        .doctor-details {
+            flex: 1;
+        }
+
+        .doctor-details h3 {
+            margin: 5px 0;
+            font-size: 18px;
+            color:#fff;
+        }
+
+        .doctor-details p {
+            margin: 3px 0;
+            color: #a3a6e4;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color:  #0073e6;
+            color: whitesmoke;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #005bb5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .seat {
+            display: flex;
+            color:#41474b;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid black;
+            border-radius: 5px;
+            background-color: whitesmoke;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .seat.selected {
+            background-color: #4CAF50;
+            color: black;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+
+        #payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #complete-payment-btn {
+            background-color:  #0073e6;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #complete-payment-btn:hover {
+            background-color: #005bb5;
+        }
+
+        #confirmation-section {
+            background-color: #fff;
+            color:black;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        #webcam-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #webcam {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            background-color: white;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        #take-snapshot-btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color:  #0073e6;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        #take-snapshot-btn:hover {
+            background-color: #005bb5;
+        }
+
+        #snapshot-image {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .price-info {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .price-info span {
+            font-weight: bold;
+            color: black;
+        }
+        #close-webcam-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f44336; 
+            color: black;
+            border: none;
+            font-size: 18px;
+            padding: 5px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        #close-webcam-btn:hover {
+            background-color: #d32f2f; 
+        }
+        #webcam-toggle-btn{
+            margin-top: 10px;
+        }
+        #webcam-section {
+            position: relative; 
+        }
+        .ward-container{
+            display:flex;
+            gap:50px;
+            padding-left: 80px;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .left-section, .right-section {
+                width: 100%;
+                padding: 10px;
+            }
+
+            #start-booking-btn {
+                margin: 50px auto;
+                display: block;
+            }
+        }
+        #upgrade-btn {
+            background-color: gold;
+            color: black;
+            border: 2px solid #ffd700;
+            font-weight: bold;
+            margin-top: 10px;
+  }
+    </style>
+</head>
+<body>
+    <div id="content">
+    <h1>AMRI HOSPITAL</h1>
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Panel (Doctor List) -->
+            <div class="left-section">
+                <h2>Doctors Available</h2>
+                <div class="doctor-list">
+                    <div class="doctor-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUtsCBChjSzOwCFyACyw4H2jQm5jHLtF-fyg&s" alt="DR. UTTAM KUMAR SAHA">
+                        <div class="doctor-details">
+                            <h3>DR. UTTAM KUMAR SAHA</h3>
+                            <br>
+                            <p><i class="fa-solid fa-stethoscope"></i>  <b>Specialty:</b> Cardiac Thoraic Surgeon</p>
+                            <br>
+                            <p><i class="fa-solid fa-user-graduate"></i>  <b>Degree:</b> MBBS, MD - General Medicine, DM - Cardiology</p>
+                            <br>
+                            <p><i class="fa-solid fa-phone"></i>  <b>Phone: 7585557002</b> </p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR37Wc_kSNGpDapav6pid2lpP84kEjeN_Ss3g&s" alt="DR. SUDHIR KUMAR SHAHI">
+                        <div class="doctor-details">
+                            <h3>DR. ARIJIT DATTA</h3>
+                            <br>
+                            <p><i class="fa-solid fa-stethoscope"></i>  <b>Specialty:</b> Cardiologist</p>
+                            <br>
+                            <p><i class="fa-solid fa-user-graduate"></i>  <b>Degree:</b> MBBS, MS - General Surgery</p>
+                            <br>
+                            <p><i class="fa-solid fa-phone"></i>  <b>Phone: 9751253305</b> </p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQauWbEodaTtgiCfUa2FrLotfXifVDqUSlpRA&s" alt="DR. KALYAN KAR">
+                        <div class="doctor-details">
+                            <h3>DR. KALYAN KAR</h3>
+                            <br>
+                            <p><i class="fa-solid fa-stethoscope"></i>  <b>Specialty:</b> General Surgeon</p>
+                            <br>
+                            <p><i class="fa-solid fa-user-graduate"></i>  <b>Degree:</b> MBBS, MS - General Surgery</p>
+                            <br>
+                            <p><i class="fa-solid fa-phone"></i>  <b>Phone: 7535941121</b> </p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://th.bing.com/th/id/OIP.CTf7KXA1JVdY0Kqs03yHWQHaHT?rs=1&pid=ImgDetMain" alt="DR. SUDHIR KUMAR SHAHI">
+                        <div class="doctor-details">
+                            <h3>DR. UMA KISHORI</h3>
+                            <br>
+                            <p><i class="fa-solid fa-stethoscope"></i>  <b>Specialty:</b> Nephrology</p>
+                            <br>
+                            <p><i class="fa-solid fa-user-graduate"></i>  <b>Degree:</b> MBBS</p>
+                            <br>
+                            <p><i class="fa-solid fa-phone"></i>  <b>Phone: 8347621950</b> </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Booking System) -->
+            <div class="right-section">
+                <h2>Bed Booking System</h2>
+                <button id="start-booking-btn">Start Booking</button>
+
+                <div id="bed-type-section" class="hidden">
+                    <h3>Select Ward</h3>
+                    <div class="ward-container">
+                        <button id="emergency-btn">Emergency Ward</button>
+                        <button id="general-btn">General Ward</button>
+                        <button id="icu-btn">ICU</button>
+                    </div>
+                    <div id="seat-selection" class="hidden">
+                        <h3>Select Your Bed</h3>
+                        <div id="seat-grid" class="seat-grid"></div>
+                        <button id="proceed-payment-btn">Proceed to Payment</button>
+                    </div>
+
+                    <div id="payment-section" class="hidden">
+                        <h3>Payment Details</h3>
+                        <div class="form-group">
+                            <label for="payment-method" style="color:black"><b>Choose Payment Method</b></label>
+                            <select id="payment-method">
+                                <option value="">--Select Method--</option>
+                                <option value="upi">UPI</option>
+                                <option value="credit">Credit Card</option>
+                                <option value="debit">Debit Card</option>
+                            </select>
+                        </div>
+
+                        <div id="payment-form" class="hidden">
+                            <!-- Dynamic content for payment methods will be inserted here -->
+                        </div>
+
+                        <div class="price-info">
+                            <p style="color: black;"><b>Price for selected bed: ₹</b><span id="total-price">0</span></p>
+                        </div>
+
+                        <button id="complete-payment-btn" class="hidden">Complete Payment</button>
+                        <button id="confirm-payment-btn" class="hidden">Confirm Payment</button>
+                    </div>
+                </div>
+
+                <div id="confirmation-section" class="hidden">
+                    <h3>Booking Confirmation</h3>
+                    <p><strong>Name:</strong> <span id="confirm-name"></span></p>
+                    <p><strong>Phone:</strong> <span id="confirm-phone"></span></p>
+                    <p><strong>Payment Method:</strong> <span id="confirm-method"></span></p>
+                    <p><strong>Bed No.:</strong> <span id="confirm-seats"></span></p>
+                    <p><strong>Amount:</strong> ₹<span id="confirm-amount"></span></p>
+                </div>
+
+                <!-- Webcam Toggle Button -->
+                    <button id="webcam-toggle-btn" class="hidden">View your bed</button>
+                    <div id="webcam-section" class="hidden">
+                        <h3>Webcam</h3>
+                        <button id="close-webcam-btn">x</button>
+                        <video id="webcam" autoplay playsinline></video>
+                        <button id="take-snapshot-btn">Take Snapshot</button>
+                        <img id="snapshot-image" alt="Snapshot" class="hidden">
+                    </div>  
+                    <br>  
+                    <button id="upgrade-btn" style="display: none;"><i class="fa-solid fa-chess-king"></i>  Upgrade to Premium</button>                                     
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const startBookingBtn = document.getElementById('start-booking-btn');
+            const bookingSection = document.getElementById('bed-type-section');
+            const seatSelection = document.getElementById('seat-selection');
+            const seatGrid = document.getElementById('seat-grid');
+            const proceedPaymentBtn = document.getElementById('proceed-payment-btn');
+            const paymentSection = document.getElementById('payment-section');
+            const completePaymentBtn = document.getElementById('complete-payment-btn');
+            const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+            const paymentForm = document.getElementById('payment-form');
+            const confirmSection = document.getElementById('confirmation-section');
+            const confirmName = document.getElementById('confirm-name');
+            const confirmPhone = document.getElementById('confirm-phone');
+            const confirmMethod = document.getElementById('confirm-method');
+            const confirmSeats = document.getElementById('confirm-seats');
+            const confirmAmount = document.getElementById('confirm-amount');
+            const totalPrice = document.getElementById('total-price');
+            const webcamSection = document.getElementById('webcam-section');
+            const webcam = document.getElementById('webcam');
+            const snapshotImage = document.getElementById('snapshot-image');
+            const takeSnapshotBtn = document.getElementById('take-snapshot-btn');
+            const userNameInput = document.createElement('input');
+            const userPhoneInput = document.createElement('input');
+            const userNameLabel = document.createElement('label');
+            const userPhoneLabel = document.createElement('label');
+            const webcamToggleBtn = document.getElementById('webcam-toggle-btn');
+            const closeWebcamBtn = document.getElementById('close-webcam-btn');
+            const isPremiumUser = false;
+            let selectedBedType = '';
+            let selectedSeats = [];
+            const bedPrices = {
+                Emergency: 2000, 
+                General: 1000,   
+                ICU: 4000        
+            };
+            let totalAmount = 0;
+            let stream = null;
+
+            // List of occupied beds (for example)
+            const occupiedBeds = {
+                Emergency: [1, 8],  
+                General: [2, 5, 11, 13],    
+                ICU: [3, 6]         
+            };
+
+            // Start Booking Button Click
+            startBookingBtn.addEventListener('click', function () {
+                bookingSection.classList.remove('hidden');
+                startBookingBtn.classList.add('hidden');
+            });
+
+            // Ward Selection Buttons
+            document.getElementById('emergency-btn').addEventListener('click', () => {
+                selectedBedType = 'Emergency'; 
+                generateSeats(3, 3); 
+            });
+
+            document.getElementById('general-btn').addEventListener('click', () => {
+                selectedBedType = 'General'; 
+                generateSeats(4, 4); 
+            });
+
+            document.getElementById('icu-btn').addEventListener('click', () => {
+                selectedBedType = 'ICU'; 
+                generateSeats(2, 2); 
+            });
+
+
+            // Function to Generate Seats Based on Ward
+            function generateSeats(rows, cols) {
+            seatSelection.classList.remove('hidden');
+            seatGrid.innerHTML = '';
+            selectedSeats = [];
+            updateTotalPrice();
+
+            for (let i = 0; i < rows; i++) {
+                let row = document.createElement('div');
+                row.classList.add('seat-row');
+                for (let j = 0; j < cols; j++) {
+                    let seatIndex = i * cols + j + 1;
+                    let seat = document.createElement('div');
+                    seat.classList.add('seat');
+                    seat.textContent = `Bed ${seatIndex}`;
+                    
+                    // Check if the seat is occupied
+                    if (occupiedBeds[selectedBedType]?.includes(seatIndex)) {
+                        seat.classList.add('occupied');
+                        seat.textContent = `Bed ${seatIndex} (Occupied)`;
+                        seat.style.backgroundColor="#F08080";
+                        seat.disabled = true;
+                    } else {
+                        seat.addEventListener('click', function () {
+                            seat.classList.toggle('selected');
+                            if (seat.classList.contains('selected')) {
+                                selectedSeats.push(seatIndex);
+                            } else {
+                                selectedSeats = selectedSeats.filter(seat => seat !== seatIndex);
+                            }
+                            updateTotalPrice();
+                        });
+                    }
+                    row.appendChild(seat);
+                }
+                seatGrid.appendChild(row);
+            }
+        }
+            function updateTotalPrice() {
+                const pricePerBed = bedPrices[selectedBedType] || 0; 
+                totalAmount = selectedSeats.length * pricePerBed;    
+                totalPrice.textContent = totalAmount;               
+            }
+
+
+            // Proceed to Payment
+            proceedPaymentBtn.addEventListener('click', function () {
+                if (selectedSeats.length > 0) {
+                    paymentSection.classList.remove('hidden');
+                } else {
+                    alert("Please select at least one bed to proceed.");
+                }
+            });
+
+            // Payment Method Selection
+            document.getElementById('payment-method').addEventListener('change', function () {
+                const paymentMethod = this.value;
+                if (paymentMethod) {
+                    showPaymentForm(paymentMethod);
+                } else {
+                    paymentForm.innerHTML = '';
+                    paymentForm.classList.add('hidden');
+                }
+            });
+
+            // Show Payment Form Based on Selected Payment Method
+            function showPaymentForm(method) {
+                let formHtml = '';
+                if (method === 'upi') {
+                    formHtml = `<div class="form-group">
+                        <label for="upi-id" style="color:black">Enter UPI ID</label>
+                        <input type="text" id="upi-id" placeholder="Enter UPI ID">
+                    </div>`;
+                } else if (method === 'credit' || method === 'debit') {
+                    formHtml = `<div class="form-group">
+                        <label for="card-number" style="color:black">Card Number</label>
+                        <input type="text" id="card-number" placeholder="Enter Card Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry-date" style="color:black">Expiry Date</label>
+                        <input type="text" id="expiry-date" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv" style="color:black">CVV</label>
+                        <input type="text" id="cvv" placeholder="Enter CVV">
+                    </div>`;
+                }
+                paymentForm.innerHTML = formHtml;
+                paymentForm.classList.remove('hidden');
+                completePaymentBtn.classList.remove('hidden');
+            }
+
+            // Complete Payment Button Logic
+            completePaymentBtn.addEventListener('click', function () {
+                const paymentMethod = document.getElementById('payment-method').value;
+                if (paymentMethod && selectedSeats.length > 0) {
+                alert("Payment has been successfully completed.");
+                    completePaymentBtn.disabled = true; 
+                    confirmPaymentBtn.classList.remove('hidden'); 
+                    } else {
+                        alert("Please complete the payment details.");
+                    }
+            });
+
+            // Confirm Payment Button Logic
+            confirmPaymentBtn.addEventListener('click', function () {
+                const name = prompt("Enter Your Name:");
+                const phone = prompt("Enter Your Phone Number:");
+                if (name && phone) {
+                    confirmName.textContent = name;
+                    confirmPhone.textContent = phone;
+                    confirmMethod.textContent = document.getElementById('payment-method').value;
+                    confirmSeats.textContent = selectedSeats.join(', ');
+                    confirmAmount.textContent = totalAmount;
+
+                    // Update confirmation section
+                    const bedTypeElement = document.createElement('p');
+                    bedTypeElement.innerHTML = `<strong>Bed Type:</strong> ${selectedBedType}`;
+                    confirmSection.appendChild(bedTypeElement);
+
+                    // Hide other sections
+                    document.getElementById('bed-type-section').classList.add('hidden');
+                    seatSelection.classList.add('hidden');
+                    paymentSection.classList.add('hidden');
+
+                    // Show confirmation section and webcam toggle
+                    confirmSection.classList.remove('hidden');
+                    webcamToggleBtn.classList.remove('hidden');
+                } else {
+                        alert("Name and phone number are required to confirm the payment.");
+                }   
+            });
+
+            // Start Webcam
+            function startWebcam() {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function (streamData) {
+                        webcam.srcObject = streamData;
+                        stream = streamData;
+                    })
+                    .catch(function (error) {
+                        alert("Error accessing webcam.");
+                    });
+            }
+
+            webcamToggleBtn.addEventListener('click', function () {
+                if (isPremiumUser) {
+                    webcamSection.classList.remove('hidden');
+                    startWebcam();
+                    this.classList.add('hidden'); 
+                } else {
+                    alert("This feature is available for premium users. Please upgrade to access it.");
+                    if (!isPremiumUser) {
+                document.getElementById('upgrade-btn').style.display = 'block';
+            }
+                }
+            });
+            // Start Webcam
+            function startWebcam() {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function (streamData) {
+                        webcam.srcObject = streamData;
+                        stream = streamData;
+                    })
+                    .catch(function (error) {
+                        alert("Error accessing webcam.");
+                    });
+            }
+
+           // Close Webcam Section
+            closeWebcamBtn.addEventListener('click', function () {
+                webcamSection.classList.add('hidden'); 
+                snapshotImage.classList.add('hidden'); 
+                stopWebcam(); 
+            });
+
+            // Stop Webcam Stream
+            function stopWebcam() {
+                if (stream) {
+                    const tracks = stream.getTracks();
+                    tracks.forEach(track => track.stop());
+                    stream = null; 
+                }
+            }
+
+            // Take Snapshot from Webcam
+            function takeSnapshot() {
+                const canvas = document.createElement('canvas');
+                canvas.width = webcam.videoWidth;
+                canvas.height = webcam.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+                snapshotImage.src = canvas.toDataURL();
+                snapshotImage.classList.remove('hidden');
+                stopWebcam();
+            }
+
+            // Start webcam when confirmation section is shown
+            completePaymentBtn.addEventListener('click', startWebcam);
+        });
+    </script>
+</body>
+</html>

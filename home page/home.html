@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med4You</title>
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+   <header>
+    <div class="navbar">
+         <div class="content"><h1>Med4You is here at your service for 24 hours</h1> </div>
+    </div>
+    <div class="navbar2">
+    <div class="nav-logo">
+        <div class="logo"></div>
+    </div>
+        <div class="options">
+            <div class="dropdown-Ambulance">
+                <button class="dropdown-button-Ambulance"><i class="fa-solid fa-truck-medical"></i>   Book an Ambulance</button>
+                <div class="dropdown-content-Ambulance">
+                    <a href="tel:1234567890"><i class="fas fa-phone-alt"></i> 123-456-7890</a>
+                    <a href="tel:0987654321"><i class="fas fa-phone-alt"></i> 098-765-4321</a>
+                    <a href="tel:1122334455"><i class="fas fa-phone-alt"></i> 112-233-4455</a>
+                </div>
+            </div>
+            <div><i class="fa-solid fa-phone"> 8090812983</i></div>
+            <div><i class="fa-brands fa-whatsapp"> 9399857893</i></div>   
+        </div> 
+   </header> 
+
+  
+   <div class="main-content">
+    <div class="facilities-section">
+        <section id="facilities" class="facilities-section">
+            <h2>Our Facilities</h2>
+            <div class="facility-card">
+                <h3>Emergency Services</h3>
+                <p>We provide 24/7 emergency services with skilled professionals and state-of-the-art equipment.</p>
+            </div>
+            <div class="facility-card">
+                <h3>Wide Connections</h3>
+                <p>We connect wide range of hospitals and clinics.</p>
+            </div>
+            <div class="facility-card">
+                <h3>Easy Bed Bookings</h3>
+                <p>It is a user-friendly booking system allows you to choose the perfect slot in just few clicks.</p>
+            </div>
+            <div class="facility-card">
+                <h3>Mental Health care</h3>
+                <p>Prioritizing minds, healing hearts—your mental well-being matters. <a href="MentalHealth.html" style="color:blueviolet;">Visit our Mental Health Website!!</a></p>
+            </div>
+            <div class="facility-card">
+                <h3>Pharmacy</h3>
+                <p>An in-house pharmacy that provides medications for patients and outpatients.</p>
+            </div>
+        </section>
+    </div>
+   </div>
+   
+   <div class="backimage ">
+        <!-- <img src="circleImg.jpg" class="backimage ">   -->
+   </div>
+   </div>
+    <div class="registeration">
+   <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown()">Click here to register</button>
+    <div class="dropdown-content" id="dropdownMenu">
+        <a href="#" onclick="openForm()">For Patients</a>
+        <a href="#" onclick="openDoctorForm()">For Doctors</a>
+    </div>
+</div>
+
+<!-- Patient Login Popup form container -->
+<div class="popup-form-container" id="popupForm1">
+    <div class="popup-form">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeForm('popupForm1')">×</button>
+
+        <!-- Form content -->
+        <h2>Login In</h2>
+        <form onsubmit="event.preventDefault(); openSecondForm();">
+            <input type="email" placeholder="Your Email" required>
+            <input type="password" placeholder="Your Password" required>
+            <p>Don't have an account? <a href="#" onclick="openThirdForm()">Sign Up</a></p>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<!-- Patient Profile Completion Popup form container -->
+<div class="popup-form-container" id="popupForm2">
+    <div class="popup-form">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeForm('popupForm2')">×</button>
+
+        <!-- Second Form content -->
+        <h2>Complete Your Profile</h2>
+        <input type="text" placeholder="Your Name" required>
+        <br>
+        <input type="number" min="0" placeholder="Your Phone Number" required>
+        <br>
+        <input type="text" placeholder="Your Address" required>
+        <button class="second-close" onclick="closeForm('popupForm2')"><a href="secondPage.html">Done</a></button>
+    </div>
+    </div>
+</div>
+
+<!-- Patient Sign-Up Popup form container -->
+<div class="popup-form-container" id="popupForm3">
+    <div class="popup-form">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeForm('popupForm3')">×</button>
+
+        <!-- Third Form Content -->
+        <h2>Sign Up</h2>
+        <input type="email" placeholder="Your Email" required>
+        <input type="password" placeholder="Create Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <button class="second-close" onclick="submitSignUp()">Submit</button>
+    </div>
+</div>    
+
+<!-- Doctor Registration Popup form container -->
+<div class="popup-form-container" id="popupFormDoctor">
+    <div class="popup-form">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeForm('popupFormDoctor')">×</button>
+
+        <!-- Doctor Form Content -->
+        <h2>Doctor Registration</h2>
+        <form onsubmit="event.preventDefault(); closeForm('popupFormDoctor');">
+            <input type="text" placeholder="Full Name" required>
+            <input type="text" placeholder="Hospital Name" required>
+            <input type="text" placeholder="Hospital's Address" required>
+            <input type="text" placeholder="Specialization" required>
+            <input type="text" placeholder="License Number" required>
+            <input type="text" placeholder="Contact Number" required>
+            <!-- Number of Beds Available -->
+            <label for="general-ward">General Ward:</label>
+            <input type="number" id="general-ward" name="general-ward" min="0" placeholder="Enter number of beds" required>
+            <br>
+            <br>
+            <label for="icu">ICU:</label>
+            <input type="number" id="icu" name="icu" min="0" placeholder="Enter number of beds" required>
+            <br>
+            <br>
+            <label for="ot">OT (Operating Theater):</label>
+            <input type="number" id="ot" name="ot" min="0" placeholder="Enter number of beds" required>
+            <br>
+            <br>
+            <label for="emergency-ward">Emergency Ward:</label>
+            <input type="number" id="emergency-ward" name="emergency-ward" min="0" placeholder="Enter number of beds" required>
+            <br>
+            <br>
+            <!-- File Upload for Documents -->
+            <label for="upload-documents">Upload Documents:</label>
+            <input type="file" id="upload-documents" name="documents" accept=".pdf,.jpg,.jpeg,.png" multiple required>
+            <br>
+            <br>
+            <button type="submit" onclick="showSuccessPopup()">Register</button>
+        </form>
+    </div>
+</div>
+
+<!-- Doctor Registration Success Popup -->
+<div class="successPopup-container" id="successPopup">
+    <div class="successPopup">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeForm('successPopup')">×</button>
+        <!-- Message Content -->
+        <h2>Thank You for your Registration!!</h2>
+        <p>Your registration as a doctor has been submitted successfully.</p>
+        <p>We will reach out to you soon.</p>
+    </div>
+</div>
+</div>
+
+<div class="reel">
+    <h1>
+        Urban Health Challenges in India - 2024
+    </h1>
+
+    <div class="reel-container">
+        <div class="moving-cards">
+            
+            <!-- Card 1: Air Pollution -->
+            <div class="reel-card pollution">
+                <div class="card-content">
+                    <div class="card-title">Air Pollution</div>
+                    <div class="card-description">
+                        India’s urban areas face severe air quality issues, with high levels of PM2.5 particles affecting health.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Limited Healthcare Access -->
+            <div class="reel-card healthcare">
+                <div class="card-content">
+                    <div class="card-title">Limited Healthcare Access</div>
+                    <div class="card-description">
+                        Access to quality healthcare is a growing concern, particularly in rapidly expanding cities.
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: Poor Sanitation -->
+            <div class="reel-card sanitation">
+                <div class="card-content">
+                    <div class="card-title">Poor Sanitation</div>
+                    <div class="card-description">
+                        Lack of proper sanitation in urban slums leads to the spread of diseases like cholera and dysentery.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Traffic Congestion -->
+            <div class="reel-card traffic">
+                <div class="card-content">
+                    <div class="card-title">Traffic Congestion</div>
+                    <div class="card-description">
+                        Excessive traffic not only contributes to pollution but also leads to mental health issues.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Mental Health Challenges -->
+            <div class="reel-card mental-health">
+                <div class="card-content">
+                    <div class="card-title">Mental Health Challenges</div>
+                    <div class="card-description">
+                        Rising urbanization and stress are contributing to an increase in mental health disorders.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Water Scarcity -->
+            <div class="reel-card water-scarcity">
+                <div class="card-content">
+                    <div class="card-title">Water Scarcity</div>
+                    <div class="card-description">
+                        Urban areas are experiencing water shortages, which threaten both health and well-being.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duplicate Cards for Continuous Loop -->
+            <div class="reel-card pollution">
+                <div class="card-content">
+                    <div class="card-title">Air Pollution</div>
+                    <div class="card-description">
+                        India’s urban areas face severe air quality issues, with high levels of PM2.5 particles affecting health.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reel-card healthcare">
+                <div class="card-content">
+                    <div class="card-title">Limited Healthcare Access</div>
+                    <div class="card-description">
+                        Access to quality healthcare is a growing concern, particularly in rapidly expanding cities.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reel-card sanitation">
+                <div class="card-content">
+                    <div class="card-title">Poor Sanitation</div>
+                    <div class="card-description">
+                        Lack of proper sanitation in urban slums leads to the spread of diseases like cholera and dysentery.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reel-card traffic">
+                <div class="card-content">
+                    <div class="card-title">Traffic Congestion</div>
+                    <div class="card-description">
+                        Excessive traffic not only contributes to pollution but also leads to mental health issues.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reel-card mental-health">
+                <div class="card-content">
+                    <div class="card-title">Mental Health Challenges</div>
+                    <div class="card-description">
+                        Rising urbanization and stress are contributing to an increase in mental health disorders.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reel-card water-scarcity">
+                <div class="card-content">
+                    <div class="card-title">Water Scarcity</div>
+                    <div class="card-description">
+                        Urban areas are experiencing water shortages, which threaten both health and well-being.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Health Monitoring Button -->
+<a class="health-btn" href="healthMonitoring.html">Health Monitoring</a>
+
+<!-- Mental Health -->
+<div class="outer">
+    <h2>HEALTHY LIVING</h2>
+ <div class="container1">
+   
+    <div class="card">
+        <a href="https://www.medicalnewstoday.com/articles/154543">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUSExMVFRUXGBcaGBcXFxgXFxgYGBgXGBoeHRUYHiggGBolHx0XITEiJSkrLi4uGB8zODMsNygtLisBCgoKDg0OGxAQGy0lICUvLS0tLS8tLy0vLy0tLS0tLy0tLS0tLS0tLS0tLS0tLS0tLy0tLS0tLS0tLS0tLS0tLf/AABEIAKgBLAMBEQACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAEBQADBgIBB//EAEYQAAIBAgQCBwYCBwgBAgcAAAECAwARBBIhMQVBBhMiUWFxgTKRobHB8NHhBxQjQlJysjNDYoKSosLxFRazJFODk6PS4v/EABsBAAIDAQEBAAAAAAAAAAAAAAAEAgMFAQYH/8QAPxEAAQMCAwMKBQIFAgcBAAAAAQACAwQREiExBUFREyJhcYGRobHR8AYUMsHhI0IVM1KC8UOSFnJzorLS4mL/2gAMAwEAAhEDEQA/APuNCEBxS/ZI3F/pV0NswUtUXyIUwmOuQrb8jQ+K2YRFPfJyNk2PkapGqYOiyfS2UEr3DKx8bg2FalC2wK87tl4Nr6Cx87BZjHTlspJ/dA92/wAdfWtOJgbcLzlVKZC1xO4BOOCSsbuBcKpv4a6Cx52A+70nUtA5p3rX2dI5wxgaDuQ2O4rcnS7d52HgBz+73qyKnsOhL1W0AScru4nd1D303QSRSMb2Prp86vLmNySTY5pDiIPaiFwBOrN7tfiar5UDQJltE52b3K3D4RCbLdj6m3nbQVF0jgLnJWxU0JdZtyffDJWYiNcjbaD1qLCcQVkzGck7TJLTOrZY8wBBsRqSMxG6gEgC3O3LvF15to08LiL3PAZ2607R/Du0K2FrgzAzPN2VxloNSgOM8Sijd4FllORipYQoVLKbG2aUEi/f3Vj1O3H4yI+b02v5n7L2eyvgWIwNfUc++dsZYM9PpaT/ANyAwWKh6xGlxUxRWUsvUBcwBvbsSEa7etZ/8Rke4F8rvLyK9H/w/TQxubBRxXIsDcOt085t19Ig6ZYDLmBZV1/uJLaFVOy97KPNhTfzrDnc+KwTsCpYcOBt+F28CePAE9ivk6R8Odbu8eU6duNgDuP3l7wfcal80zXF5qr+DVN7CK56LHySnEQcKk/s8XHET3SqR3+zJcD0tUhVkZtlI/uv53XHbHcRaWjDh/07HvaAUDNwYf3OIw0uv7sgVttgpLBje37y01HtWcalrvA+iypvheheMmyRHqxjxsbd56UuOBxK5lkgeOwLEsFyADe0gJX0vetGDakTz+oCw9OnePusGu+F6iFt6eRsrSf25P8A9hz7roeB+d9Pga0rh7btzC8y5j4ZMMgII1BFj2hPMFjb6XsfDnSkkVs1sU1Vjyvmi8/eAfgfhVVuCcxcR9l2JSNmYeB+/pXMPEKXKEaEoTG498oGhzG5uOXLb0qyOJt7pOpq5AwDLNK2YHW1j4be6mrWWWXA52t1ae+pWxSn+8GYcjzHrUHNH7VbHIbXlFxx4e+9EjBowureu49ar5RzciEz8rHILtd76ffWiMHi54CACSo5DX4VXJHFMOlXwTVVIbatWrwsq4iPNpfvHI+PhWW9phfZekie2pjxBBXse4/Wr9QqL2Kd4SXMoJ3pJ7cJstCJ2Jt1dUVYpQhShClCFyaELyhC7oQlnFsUqixuDca29aYgjJNwk6qZrRYpdHOp1BGlMFp0KUbI05gp3iJhbwtc+XIep+tJNabrSe8WWG6QSE5L7gNc+Ia3w2rapW2vboXkdqvJwX6fNJL3p7RYeosiFxBjGVTqd7+nL7+dVYBIblNCZ0Aws13+G730b1xg5gCWe55+vrUpGkizVCCRrXl0maP/AF++iqfdf/aDVHJW1Kf+dDjZgPd9l7+sNrcAfzEa+QA/GjAN3gu8u8XxC3WfQeqHxXECbJ1gRTubiNNe9mPzrjuShaZJLAdK7EKqtlFPTAuJ3NB/zYb0fgejAlBzYqHK2hERztz/AHywA7/ZOvfWHVVclTzQ6zeA1PWfsva7L2ZBsu0joi+XW7smjqba/be/UtLgeiuGjscrORtna43vfq1sl788tKtp2NWjLtKeS+dr8Bn3m58VksX+jB2dnGKXtMzaxH94k7h/Gkn7PxEnF4Leh+J2sYGGLQAfVw7EHJ+i/EfuzxHzDr8r1A7NducmB8UQ74z3g+iMwHRDiEChVkjIU3yiTsHtqx7DRb2Xe5PdarY6aZgsD77kpUbWoZ3FzmnPoz0I1DtM9Ldd1fLwXHg36sNr3pzfOf7xdL6W5jQ7mpmOX3/kKhtVRWte3fwt/Sfwcwse/QvHjfCt6NEfgHrONFNwXpG7boD/AKng70Q0vRjGDfCzeiFv6b1A00w/aVe3atG7SVvfbzsvoHFOEYvE8Lw0SaOFQyrISrtlXQaje9jrbYVqSRSSQBo13rylNV0tNtKWV303OEtzAudeq3BfO58PicI1pI3j12cdhvI+yfNTSkFTVUTubcdG4rardm7L25HaQB/AjJw+46jl0J7wLGpMSvaSS17biw3Obl62r09HttlTzXCzvA9X5XzDbHwRPs4GWJ+NnG3OHWN/WO4Jus8i6MCR5fWtTA12i8qJpozZwuPe9ER4pW0vbwP41AxuCZZUxvyvZDcSPaA7h8/+qshGSVrTzwOhCVak15ahC8RmU6E2O43rpAIzXGuew805I3CQl9STkHPx7tNhVD3BuQ1T1PG6XNx5o92TDC8REDdgjXcDUW+Qqh8PKjNPxVjaV3MOuo3JljZs65wdQQe7w5c6XjbgOFaE7+UZjBRXCeI20PqPqKqnh4JikqeKc4bEhx3Gk3sLStGOQPCvqKsUoQpQheGhC8oQvJCeWvh+ddFt64b7kl4wRKABcMO/5U3T3Yc9Fm1lpW2GoSRZANwum9wfmDTpBOiyw9oGdu1DTYr+TXUjOw0t2RY7G3zqxsfX3JWSotpbquR1a9CW42RW2uLHbOCNddPfTEQc3XyWbUvY8ZX143GaqwOHLNz019ktt4D0qcrw1qqpoS9+W7PS68KkvqQDm/euOfPu5124w5KNnGSxNs9+XeqtVN9PgfnUsiFXm03RLY4nRRlHhufM1WIgNTdMOqycmiw6PVcQBnYIikuxsB411xDGlztAoxNdM8MYLkolOEYpG7eFzrZvaRXIJyDdHa40bls5HPTyNbUzVEl3N5o0HDx1/wAL61sagodn0+GOX9Q2xOBIvrpdosBcWz1F0r4phT1bK+EIKx5VPVyi1hlGrRjX2DoTfq9TY1nvBtYt3dPovTUsgEgc2bV1zm3r3O6wbjK9xmEF0Fkf9fw8YdwMxuuYgEKjNqt/CqKMu5UBO7ZbH8jI/CDkM7DeQNV9X6ThmjSFAxMrhTlfIQArSE5uXsW/zVur50Ejw2KnlkM7lleNMLeKN3ZLjEYiPEXUAB2sCLEGxVSNaF1E4ficxmdHKsElSNDlISQBnzOGGgcOVjYC9jGTazAAXbIdcTjZIetMixk4iBShHWZCMT1ciho2Q5L5V7VyQjXC5tBFkyxnGpIv2TWabr4FFlIDQyPEHcLc2UAyLcnRgN7i4uWWioXFKELNzcV1kzZZUzTBocoJRYlbtE22ZkYdq9y62ItY8IB1U2ktN2mxVOL6C4VjnjXqWO4XVO/2T7Ov8BU6Us6kjJuBZake26powyHEOnXv39t+pALwXEw2V7zKBbOmrCw3ZPa18Mx8acpqmWIBsnOHHesvaNFS1ZMsH6btcJ0PVuHgOhRsBmuSFsNz96itcTW0XlH0gdfEBl760jkjYE3tYaDn6CngRYLBexwcb7vdl71Zy5uV7eflRizsjAcGPcvYIsxyiuOdhF1KKMyOwhaCHg6DLqbi+ugvekHVDjdb8ezY2WzzHvNCcTAQWjHZ/fHK3d97VbDzs3a7ktWDkhaIZbx79hK8o0F9D7J7vA/fjzpm51WVhbk2+R0PDr+/fvRmDxBQ9U+x5+HL3H61VIwOGNqcp5nRO5GTTj0bu4oj9bCNvYjwP4VXyZeEz8y2J2ZzHQVpeBYtH1Vt+XP3Vm1Mbm6hbtDPHKLtKc0qtFShClCFKELmhC9ahCQyPck99PNFhZZjjc3Sji2t7bLq47x4eN7XpqDLt0WXXZjLQZn31pDJjbizIp37WoYX8jTwisbglYL6rEML2g9O/wAECy91XpNWYbENG11NjUXsDxYq2KZ0TsTSvXmJJN9zf7FAaLWUXSOLi6/SrJHLdosL+O5+GtRAw5AKxzjJznEX8UOzd3wqYVK0vRLhUvWSHP1QCRkMoVpLvmYg9YCqrlyHa5zbi2uHX1PKOwN0HmvZ7E2fyMfKvHOd4D8pjhukUrmKOKF87JDM2YO6lJ2LWV72SwEmrkWKqFVri2ct1E8CxzzyNI0eIUZ5UFygiRY2MeUqH7TFlJzWJubXy0ITnHYiOJGmk0VASWsSQBubAE+6uOIaLlWQxPleI2anIBI//VnDndX/AFhcyhgL51HatfQga6fOqRVRHRyfOxq5v+kfPyV2B45gVZyuLhPWNmsZEFjlUEDbQkZvNjU+Xj/qCqds2sbrE7/aVdPjcGIriSMRxftLRsDbIc18q768ud6kZGAXuqm0k7nhmA3JsLi2fakcXTHhsuYEmIuyMzGMqWaNgykuoO2Ub0u2thO9aMmwK6MXDQeoj8JwMYuJYLFNBJFnje6veQdWytlyC4N2UakiwJFjvTDZGu0KzZaaaH+YwjrCO43xVcNC07hiq5b5QCe0wW9iRoL3okkDGlxXaSmdUyiJhFzfXoF1RwjpJhcT/ZSqW/gPZf8A0NY1GOdkn0lWVWz6mm/msIHHUd4yXuL4cxw3UAklsiuwOUkM461gQeySC505mrUklWKDRMyx5ogWlaFFFg8ipDGqZdmVmMjEf5ri1xxSReF4qqLNIyOLyT9shcrtFnWw7Wb2Y7XIA7O+1xcsl3SuZc6oukrWvZlubIz2yBs18qE7WIFPUc4a7A/Td1rG2rSvdGZIsiNekevmFl+tzNrpc7/lW3hs3JeO5TG/nImQZ2CpqBoO6qxzRdyZeDK8MjzAyCfcP4aIxc9pufh5UjLMXnoW7SUTYG3ObveitmxZX9w+tRbGDvVz5y39qAZr699XhJE3zSvGIFNr6HW3MHy7vvlTMZLlk1LGxm24+B9Pe5Byzk25Ee//ALq5rAEm+ZzrdCv1a3M7eJH5VXk1X86QA79E74D+ya55+4d335UlVfqNyW3s1vy7udvW2ie4uKxyLZL1LTcXXdcXVKEKUIUoQvGNhehcJtms9I9gT61oAXyWU51gSlU18tuban/j9T60y21+pZ0gOG285+iSYnCsl1dduf5j604yQOzaVhS0747tkHb+fVBtHpmG1yKuDtyVLSBiGirY33qQyUCbrk11C9RSTYc64SAugEmwTfgfB+ul6tswFjmK6EC1tD33IpOrqOTjuNTotTZlCZ6gNdoMz1cO3yX0CXh6lJVTsNKpBYam+TIDbvAA91eeXu1V/wCMyyJIkjJZFRlAUh0QkqDmBy2uwuOTnnYji6ucE0WHVleaMXklfVgtuskaS2p5Zq4XNGpVjYpHfS0nsVOK6S4EAq+JgIOhGdWuDuCBeoGaLe4JqPZ1YTdsbu4hZHGPwHnb/wCmJ/8AhpSbvk99vFbsTdu7r9uH7pNPJwXkmJP8mYf+49UudRjcU+xu2zq5g67fYIzhPAMPi8PP+o9bHIcqN+sEWy5lksDGDuVWpxwxyRu5K+eWaoqa+ppJ4/nLFouRh42I320uUmxvQbHR/wBznHfGyt8DZvhSr6GYaC60Ytu0Mn77dYP2uPFIsXgpIzaSJ0PLOhTXlqwFUGN7NQQtKOoilHMcCOgg+S2K4vsuExGIhsrdl/2sbiwVdHuljlYlRckudezatIOyNiR4/hecMWYLo2OuRmOaQdTpZ18wLnIWGWd0FxPDRhWkEWGmjQ6smaJ73UCzQ2jBsyEAi57VhpVcgaBisCB2eWSYppZXOEZc9rncbOG/c7nbjc6DLiiOEdNDFYCTEAfwyFMSg9T1bj/Ua5HWgbz25+ijVbEMueFhPEXYe7nN8FuOC9NcLOQhlVZCQACHXMToACygXPcCafjqo35XzXnKrY1VAC7ASBvFjbuPjYI9uFYdw4jy3u4JBzZC5PWWW9kZrsDax7RvTAIOiy3Nc3UariLhOXEI12ZF65wDYKskjDXQdprNILnYaczcsuLKdJOG9TOco7L9pe4d49D8CK9BSTcrFnqMl4XatGKaoOEc12Y+498VzwtCpz+4cjXZiCMK7Qsc08p798Fo4nuAe+s8ixsvQsdiaCu64pJdjeIKOyCPM/T8aYjhJzSFRVxt5twkeKxOa4tcX0Oop1jLZrEnqA+7bdqGk5N6H6H77qmOCWfmA7sKtgltoPP1GvyBHrUXturIpC3Idfd66JyiXIA57eVKE2FytxrcTgBvWs4U/YAO438fGsqYc669BTH9MA6hG1UmFKEKUIUoQl2NxmW9/Zyt79R9+dXxx4tNUrNNhvfSxWcGJ7QiY7rdvAD6kWrQwZYwsTl+eIXcLns9QuY2zOCe+/oNflUiLNsFxpxSAlVzPck/KutFhZQe4kkoXimFQRkjkwN9va308wathe7HYpSup4xCXN3Hz18kiY08sJcstF0IrBIGOUkAnYnYHz7j+FVyEgXV9O1rzhJsdxKcRYJkglxxIYwxzdWjKGXN2Tn15gg/Hvrzu1SMQcP2jxP4X0P4Ta5zOQf/AKj253zsMrdpJWCxHSHFv7WKm9JGUe5bCvKuqZT+4r6tHs2jZ9MTe0X87oGXEu3tO7fzMzfM1AyOdqUy2GNv0tA6gAmvC54FhUNDE1r5iXRWYddE4HtXtZXW+W/aFtL01G5uDMe7hZ1UyYzHC9w0tkSBzXC+lt4OvXnZORMcpWKCMpcsAgkbXIgBCpEyq11JHIFgbaasX/pHvuWWIxcOlkN8gSbDed5cCRnnvIFr8FmL6P4uWVmTCyWax/s2jGwB/tAut9zbU3POlpKeV7yQ37LTg2jSQxNY+UXHTfyv2cBkvB0QxYBLokYVSxMk0S2VfaY2Y2UczyoFBMdyi/b1C3R9+oH0C+m9AeCNhcNlfKXdi5KnMLEALY89APfWrSwmKPCV5DbFe2sqMbL4QABf3xTTjK36lSSEaUB7ErcZHygka2L9Xpz2OhIphZYSmdZIXmPXO0cMCyGJlVla7THKGIzA5UC3zHe9qNVMbrapfxWKHMo/VY43zOshUSAhgkcg/a4cZlUh7l2Ww2trVZhYd32TcdbUNFsZI4HMdxuEPxHolhpAil5keRRYKv6wFAbQmTJmC3bckXBN9AbUSUjX709T7dniN8IOvEa9ANt3BKMb+jHEL/ZTRSeDBoz8MwpN2zXftK2IviiA/wAxhHVY+iA/8dJw6OSTEQRPJIVjiV7OoAu7v2TfQ5ANjc1ARmmaXPAJOQTJqGbTkayB7g1oJcRkeAb531FkAvFI3labNLhZmYs0kTF4yxNyTGSHUX5BmHhUBM1zsVy08RomTSSsjEVmyMGQDhYgdBtY9dh1rVcL6X42MXYR46IbvCbSKP8AEgAZf8yDzptlTKBucOhYlRsmjkNgTC7g76T1G9u5x6k1k43huIx/s2ZZIu0yupBCnskZhddTbY8q1tnVrS+zd+5eR+I9gTRRNdLawORB16OPgqAK115YC2S6TEZDe4HntXCzEpCXkze65x/FTl7NvHW9/dtXYoM81XVbQ5nMt33QkUauCTqTz5/larSS0pWOOOVpJ1O/f7HcqZMCw2sfgamJQdVQ+jeNM1XHhnIIynUW108Rv41IvaM1WyCRwItr2KiBGFzbQH03qxxGiojY4XNtE84TKCF8Le49n5gf6jSM7dVu0EgIHR/j071osFNlYdx0NISNxNW5E/C5OqTWgpQhShClCFnOKuSGHPNb4j8KfhAFisircSCOlZaecZyw5t/tU2Hvt8K1Gt5oB4eJXmZZQJC4bz4DTvsiIHLeQZrn5fP4VW4AJmFzn9QJ/Hmr3xKoCTqbEKB3kb+AqAYXkAK+SdkLSXZncEknnd7g+dhsLH86caxjbFYkk0stwe5C2q1Koq1/WqtEyBddYyIAkJsN/wDuuRuJF3KVRG1ri2PTemvR6fEyu2BniP6rJG+V8pBsQNOsGnNtCLivLVkjn1T2Ec1fU9lQQU+yYKmN/wCqLEgniSdNcsuhUYjgeDhleIYISkMqIWxEnbYiAnMtrIoEy6jNfKdrilxRwj9qbft6vdljt1AD7InDYGJmiMGHwSB52Q58OZHSPqXkjv2xcuFDZriwdRY2JqwQxj9oSz9pVb/qld3lFdIRLEGkgd8OP1bETCIR4YWeER2UsY30OZjufpVgaBoEo6R7vqJPagTxXGGRI1Z5cqqsy9mKRZmaaTLZbLmEa5QbgNmja9mF5LlghYcBj5kDO0iiRBGvZYyRtKuGxBcsSRljZJVBPNsvIXF3IFOMF0ecKGSFImZwxsqJYPDHI2YLa/8A8QguByOlCMQWzUmwvoedtRfz50KCWcalzZYQrl2eJgQrZQEkVixe2UZQt7E66DnQujig+KRZ1xCuCBJLh4eYzRt1IaxFtP2kguOYPdXVJq8wGBYBUiZI5YCwfNGXEge1pCA6m7gXvc9rMNbUIJR4DJPGXIJeMoxUFRnTtiykkgEdYdz7Iri5uXnAcMqrIwUB2mmztbVv2r5bnc2UgDuFhtQuFU9I+jUGMC9dmBQHK6sQVzWvp7J2G4O1UzQMlHOT1DtKejJ5Iix1BGtvHuK+d43oBIQXwk0eIUcrhX2uOeU377is2XZzhmw3XqKX4lhflO0tPEZj1HikeBwUkOIUTRSqyh2C+w5IU2ysbX7WXVb6X3peON0cnOBWpUVEc9OeSe0g2F9QLneOq+tlsuH4+QZhHPHNE5KuHS065LpmLCxLFgp7Q06xa1aSRwlbhNxft4e+teR2tTxvpX42Frg0kWPNz52mYAA4HOxRlemXzdeMoOh1roNkEAixQz4BTsSPiKsEpSjqJh0NlZgcGwPtLb3XJKj6VGSQW0U6ame12ot62Rpwjdw94+tU8o1Pcg9UzRsASN+XdfzqbXNJVUjHhpLdfuqMXh8sVzrcC/dm0+/fU434n292S08Qjp7neB35LjgbdtR4/Ai//H412pHNPv3qq9mu/UA6ftf7eK0pFZ4XoyLJvgJcyDvGlKSNs5PwuxNRNVq1ShClCFluP3DFRuSSPdf61pUuYuVh7Qu04QsnILH0uPLl8Le+tUaLyjwAbd3UrTKyDQ8h7ySflaoYQ45q7lHwty4eJ/CL4VgC7Fn2t6kmqp5Q0Wam6GkMr8Un+VaMKDZQO8e8W+dqiZCLlXfLtdZoHEd4SqXDdoLsTt600H5XWS+DnhpRGFwgZA1z/wBaVW+QhxCZgpmvjDrlGcOwIZcxN+eugHmRz+9N6pllINk3R0jXsDyb7+r8+8tUz6NcJlinMg1hfMQyuCCbKBmRhdSALdg2NhfYV558bxUOcd5uvfMqIH7PijZq0AZi2mtiMiD0i43JxNwGN3mZr3lMZupKupjy2s4Oguqmwtsd6mk0Hg4BIJZo4O0CqxiSUqp/V3dVHYDGIBs+ljfNqNSAIQuL4tMMLHi5UgR80YzBZZxEJSI37ChWY5jlsPPlQhctxTFyGApossTyDJ1a36t1GYtKGyq6PGwUKSvaBJtQuojGLLmlRnkzyaxZZMsbxgh2jUi3Vy5VcZjqQcwbQhOroTvheKjkiVoiSmqi9yQUJRgb65gQQb63BoUSsVxPobjUmklweLKq7M+Qu6WLEsRpdW1J3ApB9NKHF0buxemp9sUbomx1UNyABcAHTLoPihf/ACHG8P7cYmA55Vf/ANohveKhjq2ai6v+X2JUfS4sPWR/5XHirYOn0jEJPgJCVKnsBiQwOh6tlFvfU2Vjr2cwqmX4fiAxRTtt028wT5LWYDj0T9t45ICRr16dWbC9rsdOZ586abKDrcdeSxJqJ7HYWkP/AOU4kvxfGsAjtIcaM1mygSdaI2YWLKguM3ne2oFrm/HVETdXBWx7LrX6RO7Rbzsh+CdLcMXWBJJJpZZGJYRFFubkmzEWUKPE6c6gyqje4Nabq2fY1VDEZZQAB0g+V1qsbDnidP4kZfeCKZWSko4jeZJBFdephBe4GUTvt3sdENuQub6gHikr5eKQSSSQSiNgoJ1KyDssEN1HssGYD8Nq4QHZFdY98ZxNNj0JXjOjOHKCeB7KvbUC0qEf4WPaW/8Aha2uxqMVM3lWkcQmajasvy0jZBe7SL6HTfbI9ov0oGt9eJUoQpQhdRgki29xXDoutBLhZNzYelK6rTyAS+ZzIwA25fjV7RgbcpF7jK+wXHHFAjCDlr7r/nXac8+6r2i0cjgHX3JTw57FmJtZfiNfkDTcwuAOlZVG4Mc5xOg8dfIFabDSl1znnpbut+RFZrm4ThXpInmRmMphw2SzW7/mPs1RM27bpundZ1uKbUqnlKEKUIWc6Qpdy3+EL6k3Pwp+lPNt03WNtBt3F3Rbv/CxmLN5SB3gWHkBWzHlHdeRqDecgdSaRYYNJIeUdrdxO30PwpUvIa3pWoyBr5nncy3f7HkmfDN29PrS025adLqUPGbOPP61Yc2qhuT+1UYyAZyeYvb51ON3NAVFRCDIXbxeyA64pmW1wWNu77299X4cdikOVMWJttSbLiHFMul+z3cvd31J0YOe9VxVD2ZbuC2XBeKxrhWkdsqxZs5PIe1tud6w65vJvLnaar2exX/NRtjizde1ukpMn6TsITYxzgd+VLe4Pesj+IRdK9efhmrAuC3vPoh4umODGIEsc7RRtcyoYpTnbKwBCgFVN8pLLY9kg5s11mK2HiqHfD9eNGA/3D1THDcc4eYmjOLTKZWkBN4yrGXrgAWHJtvIVYKmI6OSztkVrTYxnz8kHieIYJicmFWcZ2e3X4Yx52FmIjMxtfcjLYsS1rm9cM43C/aPVWM2VJ/qOw9bX/8ArbxXGM6UYksHThZYqCFcsHIBtcAopsDYXAPKq3VEg0Ym49k0h+upHdbzIQUPSjijEKmC6tARcCGQWXnYuQo08KqFRUOP0ZJt2y9lxtu6e5/5h5AE+KnSj9IE0E8kESoAhy55ASWI3IAKgDlzrlRWuY8taNFLZ3w/DPA2WVxzzsN3fdZzE9Ose/8Af5B3IiD4kE/Gk3V0x3rXj2DQs/ZfrJ+1l5wnjEkjt+sS4mUAKwVZJDe0iZgVW4sULXuOW4JFSgmc8nGSe/iuVdFHEwcg1jdQSQN7TbM53va2fgioosOiZlgdiUZJHkKqc11Rj+1YZT/a2tY6rfXa8CMC4b3929KufUvfZ0gFiC0NBOWo+kG+7XpslfFoRIymCJf3gVhs5vmuNIlsQAbBtSba60vOzGRgHd+FoUkhiBEz+Fi7Ld/+je51I0G5OeiGHbBM+OxMEqpGqqoKWbNK2XMA1tgCP89XUrDCDI8FZ21ZG12Ckp3tJNyc8uaMhlfXPuX0PB8cw+MW2HxAD7gbOPON9xvytz7q0o5mSfSV5Op2fUUx/VYQOOo7xkrhwcImSMmxkhY5jqFiWNQBpr/Zr/qNWJS6Ux9HmbPE750AwqG65EyQuZWVV1vmGQMSTe52sAOWRdcvgGhD/vyNHiJJNdLNMrog2ACr1gXYXDE+0xMmOwODlXKzlGFvFAKb9/qCD7jtW2vLr2hdXSrz5d/KuEroF80fg8NbtHfl4fnVL33yCchhw846qjGz3NhsPianGywuVTPJiNhopgtLuTYAWrkmdgF2CzbvOipnYupc8yQB3LYWHw1qbRhOEKiQmRpe7pHZbL8pLE1so79T/m0+Xzpxw1WJG4DCO/ty8vNazhg/ZAcwoJ8xv9ay5vruvVUg/RA328d6uRrEHuN6gRcWVwNjdPwaRWovaEKUIWX4nOZBZRpdmv8AAfCtGFoZmepYlU8yizRxP2CziYciVyR7JsPMnf3Vol4LBbevPsgLZ3Fw0Nh1p/DgurVxuTcn3UiZcZBW5HTck1w3lccN/e9PrUpdy5S7+xDTAhj5kj31NubVQ8Frz1rl2JNzuakBYWUSSTcoebDhgR3m/kbAfSptfYpeSAPaRxzStlsbHS1Mg3FwslzS02cu8Ysz4WWCFC3W5NLjMSrqdL25AisfbMJkgOHMjyXsfguqZT7QaZeaw3zP9Vjb3bWyyU3AMWvtYWf/AO05HvAIrxpp5R+0r7MzaNI7SVveB5oOXCuvtI6/zKy/MVAxuGoTLZo3/S4HqIKdcFxqpBlyxyAmYkdYquOsVYBYH2dMwvr7Y2pqJ2FliOPjksqshMk+IFwthtzSRkS7t3cNE3Kw3cDCMEYD2OpvlAlDEBXNiFfRhvkBOtMc3+ny6elZwdPzbzXIJ1xa80jVvEadJCy3GII0kAjTL2RfRlBYkm6h2ZgMuUancGkp7B3NyW9Rve+ImQ3zO8HLgbAA530GllVHj5l9maVf5ZHHyNViZ40JVrqaF31MaeweiedGukOK/WYUMryq0iIySMXBVmCn2r2Ive47qZp6iQyAE3vxWbtHZtL8u94YGkAkEZZgX3LYD9G0DSMZMRIWYliqBE9ok7EMbU6aBhNySvP/APEs7WBrGNyAGdzp2hM8J0GwEbAZCzkEgNK9yARfsggEAlb6cxVzaSJugSUu3a2QWLgOoD0R8XDsFFZ0hh7T5M6orHOWKWL73z9nfc2q0RMGgCSfW1LxZ0jrcLm3cijxJVQlUYkSGMRjKGLA2HOwBHbuT7J9KsSxuUVLAsiFXS4YWZWAOhGxGoPxrhAIsV1j3McHNNiN6x3F/wBG2HftQO0Lbge2l/InMvodO6kpKFhzZkV6Cl+I6iMYZgHjuPoe0JV13F8B7Q/WYhz1lFvMWkX1uBVV6mHXnBOYNkV+n6b+7/5PZYpzwb9I+GlsJgYG7z2kv/ONvUCro66N2TskjVfDtTFnHzx0ZHu9CVql6qZCVKusi5cykHMpvpmHLU++mwQ4XCwnsfG7C4EEbisxxThuIW0hyG3ZfKTZgALSWsMhPNdbHmb1p0czS3k367vRee2pSyh4mizH7h9/VTDYdSAxN78vverXvINgoRRNIxFGdUNNNBsOVVXTOAG3RuVWNnsLDc/AVKNtzdVzyYRYapbTCRVziy/ep5nyG3qagDcqxws23v2NF0i3jb+b6a/CuE2eFJovEb8Ugw0eZwPHXy3p9xs2689CwvkAK1fCHuq+J1/zAX+BrLnFiV6qjddoPvNFxQlrgbgbVU54GqZawuuAnOHN1XyHypR2pWgw3aFZUVJShCDXBgFABYL8bbVYZCb33qgQgYQBkEjaL9objYknxP5a06DzFmFl5DcaeaJk3NQGivdqleGlCZr78h32NMvbiss+J4jJuqHck3O5qYFhYKlzi43K5rq4u0jJ2HhXC4BSDHHQK+ThakX3Ye7yqsTkZbla+hY7nHNyU4vGFTZbqVOp5gjuptkYcLnesmoqnMdhZkRvTzAcZxWIlJg6nIkMRZJAwJlZpg1pVvlFkXdW9obc8OoidFIWL11DVNqYRIO3oO9ezdKZE7TQh1d5FhVGAkYpiFgAKv2e1mDBswGwNr3qm6aXaccWaXqhgJZLBesv+r3iLSSx2ZWk1t1bElC2hFr1ywO5WNle36Se9eY2LhhuBBh5XDhMkUcbSFznOWw2PYk1JAGRrkWNQMMZ/aO5Mt2hVNyErv8AcfVWP0W4dJf9jH2SEazFSrELZTlbQ2ZdPEVA0sR1armbYrWaSHwPmh5f0eYA7I6+Ur/8iagaKHgmW/ENcNXA/wBo9FXwvoJhEkixMMkjBSHTtoyMLXBuF1HO4NcZRRscHC67Pt+pmidE8NsRbQ380141BAJY5J1TKVZCzAXDL20IbdSAJbEa3ItTiw0nxzTB8NIIpZJY453QdkN1Zli7Ll2BzGLKpGpzEHUihSGitmie+JMB6xJVSYIpuR1i9iSInQsHRmK6Brgix0biESHaRs0a2aRYMUiN2WLLZJVs1spyCNdbWL611cTvBYtpC14ZIwMti+UZib3ACsTppqd76XoXEXQheUISfjPRfC4m5kiGb+Ney/8AqG/reqZKeOT6gn6XadTTZRvy4HMd3osdieguLwrGTA4lv5ScjHzt2H9QKSNHJGbxO7Fus27S1QwVkXaM/wAjsJRHCemGNWZMNi8IzO5ygqMjHvNj2HFrkkEC1TjqpQ4Me3NVVWyKN8Lp6aUYQLkHP8joBBWoxOBEfsjsn4flW2yUv11XiHwCL6dELLIFFzVoFzZUPeGi5SmRyTc00BYWCzXOLjcrqFbnuA3PcPxrjjkusFyuXa5vtyA7gNhXQLBcccRuiQv7G38TfD7+lVE/qX4BX2tBbiUv4bh7GNj+8o/qdTTEz/qHD8LPoobYHneB5kFN8Cll9E/pA+lKyG571q07cLeweSc4VP2hYc/+QzCk3nm2WnGOff3nmjIBYW7iR8dPhaqXaphmQsra4pKUIUoQkWI9tvM/OnWfSFmv+o9a5k39B8hXRouO1SPGC01u8E/FTTsecaxp8qi3Qfsr8PhS2+g+Puqt0lkxHCXao5cOoFrVSXEm6cETQLALqBbKB4ChxuSiMWaAq8TPZGPMaePu599dY27gFCWUNYXLK4+cNsLW5nc1pxNwrzFVMJNB271d0exIinQyO6oTqFdlW/IuoNmHge+qa2DlmXbqPdk1sit+VlwvPNdr0cD69C5lX9XwOAxMa5pZTFLK0zu+SMQviHIBNwiMFfq1ygle/WvPbl7hPeEcDKYyTJipl6uPDmTKIss7NJiZZC4ZGtmZ29gra+lrCuoXmEcJhsBIdoMR1UmmoZuuwZ//ACutz3XNC4q5IEnxDwyk9X1mKmazFSGgXDRIcykEZeszA8iqncChdQfAOkEhXFNNoWw8ci3vfrI8FBJMDyB/aIQP5+40XQtvwmEJBEg0CxoB6KBXUKnjkbGNWVczJLE4AFzYSKHsO/IXoQrpMKTOktxZY5UI5ku0LA38Mh94oQg8NwkROjiSyoJlsQLZJHDqt76BCLL/AISRXF3M5LnG8ewUbhpJ4A6hlHaUuAxUsLDUAlV/0iq3TRt1cE3Fs+ql+iNx7D5pVi/0jYFPZaST+SMj4vlFUOroRvutCL4drX6gN6yPtdJsV+lRdosMSf8AG4X/AGqDf31S7aI/a1aEfws+15JAOoX87LQdC+NYnFCSSeERIMojsGBY9rN7W49nUDvpinlkkuXCw3LJ2rRU1KWshfiOd9MuGnatPTSyVKELy1CFGW+hoXCLrJ8aGWUoDoLEDz761KfNmJYFaQ2XBfT7oEC+gq9KgXyC9Z+Q2G57z+A299cA3ldxA5N08z6BclgNSbCu2O5RLmtzcckeVOWMcyQfmaoyuU4QSxg6bq+GGygbBLoPI2YfOoOdn15/ZWxxgNsP25fdTDjT0X+kUO1XY9O7yCccPOvmq/AsKUlHmtCA59g+6LXc/fIVUmBqV3XF1ShClCEjxY7befz1pyM80LOlHPK5fl5fIkfhXRvUToEsxmHvNGTtYg+J+7UzG+0ZCz54cVQxx0sUeqgaDSqU6AALBe1xdQuOxgjHe3Ifj3DnVkceM9CWqakQtyzO4JCMSQbsd7g9wYc/UfSnsAtYLDFQQ67jxB6xv7R9kHjBY35nl/D5+Jq6PMWSdSMJxbzu4dfShw1WWS11ouj07TzQRyZTHFFiBqRdi3VIgy+CdcPK1YlfTYHY26HXrXsNi1/Kx8i85jTpH48kdwPhr4ZFxM0mIDJEsMsQCSCRYGeNJSFUuSVOc5W2IuLi1Zy3lxgOHT4iBf7mOTFPOyurCXq1xAliAU2yFwoLBtQH76EKwdFuuDmdpIyZsTcRstpcPM6koxINldY4r2swsRcXNFkIXiHRlsVDxGFgYzJiQ0Dm4sP1XDREqRqFNpUNtwWGxosurQdJeKthcO0yRGUrl7AJGhIBNwDYAa7cqhK8sYXAXTVFTtqJ2xOdhvv921Xz4/pB4hN/YYdbd6xySn/UNPhWf85M76Gr1A2FQQ/zpe8hvhmUvxfFuJvpLihCD/FLDD/tSz/CoF9QfqdbuCYjp9ls/lxl/UHO88kZgOgs+LVZHxkbq17MGee9tDq1tRrUm0b5BcvVUu3oKVxjZAQekBvldPcH+i6Bf7SaV/BQqD5E/GrW7PZvJSEvxRUO+hjR3n8eCdYToLgI/wC4DH/GzP8A7WNvhV7aSFu5Z8u3K6TWS3UAPIXTrCcOhi0jijT+VFX5Crmsa3QLOknllN3uJ6zdFVNVKUIUoQpQhIuP9IVguijNJbY+yt9ie/yHwpymozLzjk1ZG0dqspeY3N/gOv0WPiu7CSQ5mZzcnwH/AF7q1zZrcLcgAvMRgyPEkhu5zj4BGTykdhfaI1P8K/ifveqWtvzjp5p2aQ35Nn1HU8B6n3mrUXYDyqJO9XNbo0IfGi5VB3N7yLVZHkC7qS1SMTmxjpTWFiqp4sQP5bL+IpVwBcfeea04yWMb127LBM8SuWG/Mkn4EClmHFLZPyDDDfj6IaHn5n4afSrXKlmnvqTLDNa1v4P+dqWeL9/2TkZta3D7pgPaPkPrVG5Nb13XFJShChNCEj4pIFck7G2vpTkIu1ZtS8Nfc6JXPOIwLHUk/wArbe6+tMtZjJWfJKIQM9e4qnEcTTs3upBB1qbYXZ2VUtdGLYsjdNaWWkqMVPlHidqmxuIqqWTAOlJsRLY5j9nc/C9NtblYLJlkwuxO9+wlSMVY2AIHIi4ub20Pr5U0QC3NZDSWvOEZDjx3LqTCsw6y9771wSBpwqb6d728rxXL4ZQo7ViddSdvd92roe6+ig6GMNBvYny7lxiRoLkG45HYbDaxHOomNsjSxwyOSsbPJTyMljcMQzFujT85ZoXA9G+JSKXw+KYqCRb9YlVhbvG3xrx9Ts+eCQtDst3UvsezviTZlbTtkkis7RwwggHfbfbeOhEnhnHo9pJW8pY2/rNL4Kof5T3zOxX6tA/tI8lx/wCQ6QRnVZG844X/AKReu4qoaqBj2LJoQO1w81P/AFlxhPawxNv4sNL81Io+YnGrfBd/hey3/TJ/3j7radC+J4vFRNJi4ViFwIwFdCw1uSrMSBtb1pyB73i7xZYW0qelhkDIHl3HMG3DMWRnEeiuFnFpEdh3dbLb3ZrVJ0DHajxKpgr6iA3jIH9rfRJ5f0aYE+yJU/lkP/K9UmiiK0B8RVw1IP8Ab6WWr4bgY4I1ijUKiCyj8zuSdb0y1oaLDRZMkr5nmSQ3J1RVdUFKEKUIUoQpQhShClCF876ZPbFN5J/SK39ni8A7V4fbhIrDbgPJLMNibFR3E+Vz9NqZey4KQhmsWjhfxTeFABcG99Se+lHErYia0C4N77+KvItpz5+FQ1V/05b1MFhc8hY+yoA82Y3t7gaJH4WgDUqEEPKTlx0aLdpz8gi07Ungt/hVX0s602OfL0BH8Rm7KJ3Zb+4E0vE3MuTlQ/mtZ1eqqhHZHl8edTOqgwWaEywXtDT90fG7UtJp2pyL6h1D1TADX78aoTW9dULqlCF4RQhZrjuDdT2GJQg3B3W3MeGu1aFNI06jPzWJXwSNPMPNPh0j0WXxkLi6vrpmB0sfEW9a043NObV5uojkaS2TPePwhVxJtlftD/cPWrTHndqVFQSMEmY8QmXC+LsihWGZRz/eA+opeanDjcZFaNHtJ8bML8wO8LqXiqsSbHw22rjYC0WU37RY92KxVplQpcqxOpA05Akc+f1qGFwdYFWmSN0WIg3zI7PVKJZANPX1P5fWm2tJzWPI9o5o6+0+/NFcMxS3ysezvty5j1qqaN2o1TlFUMF2v01QmNYM5IOnroLbVdGC1tik6lzXyktOSGvrrVlkve5zTjo3xPqZbk9htH2GnI+n40nWQcoyw1Gi1dk1hp5rk805H17PK6+kCvPr3alCFLUIUoQpQhShClCFKEKUIUoQpQhShClCFKELB9PXjMqZbZwpz2/238d/hW3swPDDfTd914/4idEZmhv1AZ/b7rNwDWtF2iwGi5TfAKym49e4f/18qUlIcM/f4WrSNex1x28P8+W/gnOGZCCNv4vLuB50m8OBv3LZicxwI04+gRMLZUsRbdvvyFvjVZ5zvBXsOBliLalcYCOy35n5VKQ52Uadtm3O9d4k5n9/x3+Y9xqLOa1Sk57/AH74K4DkKirQNyZwJ2/L/iMvzLe6lXHm+96dYOd73ZeqOqpMKUIUoQpQhBcUTsg9x+f2KthPOsl6gXbdZjiuG0DWut+0OYzaXH4VpQvztvWDWwjCHWy39F94WYnW341ptK8xILGxVIa3rU7XVYNkTh1BI8SKqeTYq+FoLgOpaCMRllBuujc9OXhpSBxgEheiaIi8A5a9SSYrCBb2J0sfQ/n8xTrJCViT0zWE23eR/Pmhohrf6CrHJVmt1ZLFZM199hYff2KiHXdZWPiwx476+/fYh4oyxAFWOdYXVLGF7sIReGwIYsM2wNrDQ++qnyloBsmoaVsjiMWg9+96+i8AmzYeM3uQtie/L2efPSvPVLcMrh7zXuaCTHTMN75W7skwqlOKUIUoQpQhShClCFKEKUIUoQpQhShClCF4y3Fvy+I2oXCLr5z0n4R1D6MSr3YXOoIPaBPPca+Negoqjlm5jMLw216EUsmRuHZi+t9/WksW+lOO0WU298k7wc2YBdiPvSkpG2N1tU0oe3CMiFeRqAOWp+nx19PGo9KuOZDRuz9+/NEnEkgI2xO/MDe/09aqwWOIJgzEgRu37+CYRyixH8Omnwt51QQnmvFiOHsLjDgk3+/D6n1FddwUY7k3Pv36IyDcHu1923xtVT9LJlmt0zwC6X9Pdv8AEtS0hzsnIRlf37vdFVWrlKEKUIUoQq8RHmUjvHx5V1psbqL24mkJBLHcFTT7TY3WW9uIFqzPE8Frn2B38DsTbz1t41owy7l5utpRfGNDr0Hek8q2Nv8Aqm2m4WS5uE2XsT2II5UOFxZDXFrgRuT5ZAwDD89d6RILTYreDxI0PalE0ugAJtax+o8qba3VY8kmQAO7P0UwaZjb3+AokNhdFOzGcPuyrxD5mNtrm3gK6wWCjK/E820vkvDJyG1dw8VAu3BWviiFyi2u55++oiO5uVdyxDMLe0rf9Dif1SMnmX/rasKvty7rdHkvabFv8my/T5lOqTWqpQhShClCFKEKUIUoQpQhShClCFKEKUIQ+PxBjjZwuYqL276nG3E4NvZVTyGONzwL2GiwPSF3kIZ2BJ9m2i5dxat2kDWAhoXjNqF8pD3m53W0sk0I1px2iyGDNEK9tRVRF1eHFhuEdBjFA7V78/E1S6I3yT8VWwN52vmuTjVzX3AHvP38hXeSNlE1bC/FuHn7+yIwk7M4voo3H0v3/ffVb2ANy1TEE0j5AXaDd79haEeFILeHQr8NEWNh6nuqD3ADNWRsLjYJzGgAAGwpQm5uVoNAAsF1XF1ShClCFKEKUIQcmGGc3/eB9D9/I1aHnD1Kh0Yx570lxWCJv5/Lsn6e6nGS299qzZqe9/fQsdisPYtpoGt5VrsfcBeQnhLXOIGQNupUZbaGrL8FRbirYJymx9fyqDmBytimdHoVQ31qYVBUOlGq7mFwzVILi5oQoaEL6twGDJh4l5hBfzOp+Jry9S/HK49K+jUMfJ0zGHgEfVKbUoQpQhShClCFKEKUIUoQpQhShClCFKELl1uCDsaFwi4sVgOkcWQ5e648QfwI19a3aR2IXXjdrMDDh4X7PwfBJI7C96dNzosVlgDddeJril0lSOJn2H3+NBc1uqGRvkOSaYPhTjVl1/dFxv3nypWSoacgVqU2z5Gc5wz3BHx4FgLW+IqkytWgyle0WAWgwfDmyrmIGnLU6UhJOLmy2IaZ2EYimcMIUWFLOcXG5TrWBosFZXFJShClCFKEKUIUoQuJV003Go9Pu3rXQouGSoxMQK5gL87d+liPUVJhsbFQkaCLhZjiuDUEkDR/jfb1+orTgkJGe5YVXTtBNhk7xWdxmGKn4qe8VoRvDgvO1EBid5FCSAWuKtGtko4C1wvYXCntC4ocCRkuxkNdzhcKuZrk2qTRYKLiC4lVGuoUFdQjODYTrZo4+TML/wAo1b4A1TUScnGXJuig5edkfE59W/wX1oV5ZfRVKEKUIUoQpQhShClCFKEKUIUoQpQhShClCFxNKqgsxAA1JOgFdaC42Ci97WNLnGwC+Z8UxPX4iR0vZj2fIAC/htf1r0cDOSiDXbl4Csl+aqnOj36dQ93RvUBEHWhWNtF1BA/mGx+/KnGXO5nenuRbFH+uAeA3gdfFAJhTIdOyvLQE+/S/nV5kDBnqkGU7pjlkN3vK60OAwYiW535d9z8yaQlkMhXoKambA3PX34omNSdT6/gPDv76qJ3BMtBOZ99HvVM+HQ3N+Vj8x+dLSu3J2Bmd0zApdOL2hClCFKEKUIXlCF7QhShClCFUNCR6j78/nXVHTJK8XAGBU6XuV8G5r+H50yx5ab9/qkpYw8YT2dfBZ3icYAytvuLb+JHpuK0ISSbj30LCrWNDcL+vp6SPuO5ZqdbHv8eR8RWk03C849tj91xepKC5FC6ugO+hdFlzahC2PQDh/tzkf4F+BY/Ie+sjac2kY6z9l6n4epvqnPUPv761tKyF6dShClCFKEKUIUoQpQhShClCEs45xhcMmYjMx0Vdr+vICmKendM6w03lIV9eyjjxOzJ0HFZDF9LMSfZZU8FUH+q9azNnwjUEry8u3at30kDqHrdCf+psV/8AOP8ApT/9at+Rg/p81R/GK3+vwHouT0jxR/vm9yj5Cu/JQf0+a4dr1h/f4D0QeIxckh7bu55XJPuBq5kbIxzQAk5J5pjz3F3WbojDWj7W7Eeg2+NVv5+W5XxWh52rvL8onC4cym5ufDl7+6qnvEYyTMELqh13ZrQ4bCBeWZvAfIUg+QnqW/FAGDifeibQYZdyR3anTxA8e8+gpRz3aBaDIm3uffviiMkbNyJA5bAemlQu9oV1o3lEIANOfxqBuc1YLDJd1xSUoQpQhShClCFzQhdUIUoQpQhcSL7xQuEKvERhlOn46fWpNNioPaHNSXF4RWBZlDHc6X8mH5c6cjkLTYH3wWdNAx4LnC53+oWV4pAU00sdQOZPO4/d5+FakLg7NeYrYnR83dr0nr4dG5JiLU4stdIt64TZAF8l6Fouo2XUOHLuqILsxAHmfpUXPDGlztArYo3SvEbNTkvq3DcGIYkiXZRbzPM+pua8xLIZHl53r6NTQNgibG3QImq1epQhShClCFKEKUIUoQpQhShC+YdJeJddOzA9leyvkOfqbn1r0lHDyUQG85leA2rVfM1BI0GQ7PVKqaWau4oidgTXC4DVSa0uPNF1bFhSfv7v6VB0gCmyBz9PfvoTfC8P7Og3GrHQ/HalHzZ5rXgoxh5o13n3krsPwgABnYe+49AN6g+oJNmhWw7Na0B0hH2/KaQdWBoG8tr+o5eA+dKuxkrTj5Jrcr+V/wAIpZmO1lHhuR9B8TzNV4AEwHuOmQ9+ChNdXbq6OBiL7DvJtUC8aaqYjdrojMMth2VzH+I6D37mqHm+p7EzGLDmi/SjhVSYXtCFKEKUIXhoQuaEL//Z">
+            <p>Mental Health</p>
+        </a>
+    </div>
+    <div class="card">
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6113593/">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAW7vokOB-BHBHZeRXg3prxuAHUWK-d2Fiig&s" alt="Diet & Weight Management">
+            <p>Diet & Weight Management</p>
+        </a>
+    </div>
+    <div class="card"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9082353/">
+        <img src="https://i.pinimg.com/736x/de/b1/e4/deb1e4c1fbf02015252cfc701bcbd4ce.jpg" alt="Sex & Relationships">
+        <p>Sex & Relationships</p>
+    </a>
+</div>
+<div class="card">
+    <a href="https://www.health.harvard.edu/staying-healthy/yoga-benefits-beyond-the-mat">
+        <img src="data:image/png;base64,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" alt="Yoga">
+            <p>Yoga & Well-being</p>
+        </a>
+        </div>
+        <div class="card">
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9367862/">
+                <img src="https://img.freepik.com/premium-vector/cartoon-people-characters-crowd_11460-18855.jpg?semt=ais_hybrid"alt="your surroundung">
+                <p>Healthy Surrounding</p>
+            </a>
+        </div>
+        <div class="card">
+            <a href="https://www.nia.nih.gov/health/healthy-aging/what-do-we-know-about-healthy-aging">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkUmntOX5XT6LVK531L_P_IIEJPFqM_WRGNA&s" alt="healthy-aging">
+
+                <p>Healthy-Aging</p>
+            </a>
+        </div>
+ </div>
+</div>
+
+
+<!-- Service Section -->
+<div class="container">
+    <div class="content-wrapper">
+        <div class="left-section">
+            <img src="Service.jpg" alt="Service Image">
+        </div>
+        <div class="right-section">
+            <header>
+                <h2>Our service Is Different Because We Set the Bar Higher</h2>
+            </header>
+            <section class="introduction">
+                <p>
+                    Our content is accurate, up to date, and reviewed by professionals ensuring that the information people receive is trustworthy.
+                </p>
+            </section>
+            <section class="responsibility">
+                <p>
+                    We recognize the responsibility that comes along with being the most well-known and trusted health 
+                    information platform — and we take that responsibility seriously by:
+                </p>
+                <ul class="responsibility-list">
+                    <li>
+                        <span class="number">01</span>
+                        Charging our content creators to practice journalistic principles of excellence and provide 
+                        objective, accurate, and balanced reporting
+                    </li>
+                    <li>
+                        <span class="number">02</span>
+                        A user-friendly interface with intuitive navigation and responsive design ensures the website is accessible across all devices, including smartphones, tablets, and desktops
+                    </li>
+                    <li>
+                        <span class="number">03</span>
+                        Regularly reviewing and updating our content by working with our network of more than 100 doctors
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+  
+    <div class="footer">
+        <div class="line">
+            <section id="contact" class="contact-section">
+                <h2>Contact Us</h2>
+                <p>Address: 123 Health St, Medical City</p>
+                <p>Phone: (123) 456-7890</p>
+                <p>Email: contact@MED 4 U.com</p>
+            </section>
+            <p>&copy; 2024 @Med 4 U. All rights reserved.</p>
+        </div>
+</div>
+<script src="home.js"></script>
+</body>
+</html>

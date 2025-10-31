@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;&display=swap"
+     rel="stylesheet">
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/
+    css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Pl
+    q7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+    <title>Dropdown Popup Form</title>
+    <style>
+        *{
+            font-family: "Roboto", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+        
+        .header{
+            background-color: #4CAF50;
+            height:50px;
+            width:300px;
+            display:inline-flex;
+            justify-content: space-between;
+        }
+        /* Button styling */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin:500px 0 0 500px;
+        }
+
+        .dropdown-button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Popup form container */
+        .popup-form-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* Popup form styling */
+        .popup-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+            position: relative;
+        }
+
+        /* Close button styling */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Form input styling */
+        .popup-form input[type="text"],
+        .popup-form input[type="email"],
+        .popup-form input[type="password"],
+        .popup-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        form a {
+            text-decoration: underline;
+            color: blue;
+        }
+
+        /* Submit button styling */
+        .popup-form button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .second-close {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .successPopup-container {
+        display: none; /* Hidden by default */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .successPopup {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        text-align: center;
+        position: relative;
+    }
+
+    .successPopup h2 {
+        margin-top: 0;
+        color:blue;
+    }
+
+    .successPopup p {
+        font-size: 14px;
+        color: #555;
+    }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="one">
+            <i class="fa-solid fa-phone">17572153618538</i>
+        </div>
+        <div class="second">
+            <i class="fa-solid fa-phone">17572153618538</i>
+        </div>
+
+    </div>
+<div>
+    <!-- Dropdown button with menu items -->
+    <div class="dropdown">
+        <button class="dropdown-button" onclick="toggleDropdown()">Click here to register</button>
+        <div class="dropdown-content" id="dropdownMenu">
+            <a href="#" onclick="openForm()">For Patients</a>
+            <a href="#" onclick="openDoctorForm()">For Doctors</a>
+        </div>
+    </div>
+
+    <!-- Patient Login Popup form container -->
+    <div class="popup-form-container" id="popupForm1">
+        <div class="popup-form">
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeForm('popupForm1')">×</button>
+
+            <!-- Form content -->
+            <h2>Login In</h2>
+            <form onsubmit="event.preventDefault(); openSecondForm();">
+                <input type="email" placeholder="Your Email" required>
+                <input type="password" placeholder="Your Password" required>
+                <p>Don't have an account? <a href="#" onclick="openThirdForm()">Sign Up</a></p>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Patient Profile Completion Popup form container -->
+    <div class="popup-form-container" id="popupForm2">
+        <div class="popup-form">
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeForm('popupForm2')">×</button>
+
+            <!-- Second Form content -->
+            <h2>Complete Your Profile</h2>
+            <input type="text" placeholder="Your Name" required>
+            <input type="text" placeholder="Your Phone Number" required>
+            <input type="text" placeholder="Your Address" required>
+            <button class="second-close" onclick="closeForm('popupForm2')">Done</button>
+        </div>
+    </div>
+
+    <!-- Patient Sign-Up Popup form container -->
+    <div class="popup-form-container" id="popupForm3">
+        <div class="popup-form">
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeForm('popupForm3')">×</button>
+
+            <!-- Third Form Content -->
+            <h2>Sign Up</h2>
+            <input type="email" placeholder="Your Email" required>
+            <input type="password" placeholder="Create Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button class="second-close" onclick="submitSignUp()">Submit</button>
+        </div>
+    </div>    
+    
+    <!-- Doctor Registration Popup form container -->
+    <div class="popup-form-container" id="popupFormDoctor">
+        <div class="popup-form">
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeForm('popupFormDoctor')">×</button>
+
+            <!-- Doctor Form Content -->
+            <h2>Doctor Registration</h2>
+            <form onsubmit="event.preventDefault(); closeForm('popupFormDoctor');">
+                <input type="text" placeholder="Full Name" required>
+                <input type="text" placeholder="Hospital Name" required>
+                <input type="text" placeholder="Hospital's Address" required>
+                <input type="text" placeholder="Specialization" required>
+                <input type="text" placeholder="License Number" required>
+                <input type="text" placeholder="Contact Number" required>
+                <!-- Number of Beds Available -->
+                <label for="general-ward">General Ward:</label>
+                <input type="number" id="general-ward" name="general-ward" min="0" placeholder="Enter number of beds" required>
+                <br>
+                <br>
+                <label for="icu">ICU:</label>
+                <input type="number" id="icu" name="icu" min="0" placeholder="Enter number of beds" required>
+                <br>
+                <br>
+                <label for="ot">OT (Operating Theater):</label>
+                <input type="number" id="ot" name="ot" min="0" placeholder="Enter number of beds" required>
+                <br>
+                <br>
+                <label for="emergency-ward">Emergency Ward:</label>
+                <input type="number" id="emergency-ward" name="emergency-ward" min="0" placeholder="Enter number of beds" required>
+                <br>
+                <br>
+                <!-- File Upload for Documents -->
+                <label for="upload-documents">Upload Documents:</label>
+                <input type="file" id="upload-documents" name="documents" accept=".pdf,.jpg,.jpeg,.png" multiple required>
+                <br>
+                <br>
+                <button type="submit" onclick="showSuccessPopup()">Register</button>
+            </form>
+        </div>
+    </div>
+    <!-- Doctor Registration Success Popup -->
+    <div class="successPopup-container" id="successPopup">
+        <div class="successPopup">
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeForm('successPopup')">×</button>
+            <!-- Message Content -->
+            <h2>Thank You for your Registration!!</h2>
+            <p>Your registration as a doctor has been submitted successfully.</p>
+            <p>We will reach out to you soon.</p>
+        </div>
+    </div>
+
+</div>
+    <script>
+        // Function to toggle the dropdown menu visibility
+        function toggleDropdown() {
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            dropdownMenu.style.display = dropdownMenu.style.display === "block" ? "none" : "block";
+        }
+
+        // Function to open the patient login popup form
+        function openForm() {
+            document.getElementById("popupForm1").style.display = "flex";
+            closeDropdown();
+        }
+
+        function submitSignUp() {
+            // Close the Sign-Up form
+            closeForm('popupForm3');
+            
+            // Reopen the Login form
+            document.getElementById("popupForm1").style.display = "flex";
+        }
+
+        // Function to open the doctor registration form
+        function openDoctorForm() {
+            document.getElementById("popupFormDoctor").style.display = "flex";
+            closeDropdown();
+        }
+
+        // Function to close any popup form
+        function closeForm(formId) {
+            document.getElementById(formId).style.display = "none";
+        }
+
+        // Function to open the profile completion form after patient login
+        function openSecondForm() {
+            closeForm('popupForm1');
+            document.getElementById("popupForm2").style.display = "flex";
+        }
+        
+        // Function to open the patient sign-up form
+        function openThirdForm() {
+            closeForm('popupForm1');
+            document.getElementById("popupForm3").style.display = "flex";
+        }
+        function showSuccessPopup() {
+            // Close the Doctor Registration form
+            closeForm('popupFormDoctor');
+            
+            // Display the success popup
+            document.getElementById("successPopup").style.display = "flex";
+        }
+
+        // Function to close the dropdown menu
+        function closeDropdown() {
+            document.getElementById("dropdownMenu").style.display = "none";
+        }
+
+        // Close the dropdown if clicked outside
+        window.onclick = function(event) {
+            if (!event.target.closest('.dropdown-button') && !event.target.closest('.popup-form-container')) {
+                closeDropdown();
+            }
+        }
+    </script>
+
+</body>
+</html>

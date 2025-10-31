@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <title>India Urban Health Monitoring</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    /* General Styling */
+    /* body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: white;
+      color: #333;
+     
+    } */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://anantics.com/assets/images/dhms1.png') no-repeat center center fixed;
+      background-size: cover;
+      /* color: #333; */
+      color: rgb(3, 3, 3);
+      position: relative;
+    }
+
+    /* Adding an overlay for opacity */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* background: rgba(122, 121, 121, 0.5); Adjust opacity here */
+      /* opacity: 0.2; */
+      z-index: -1; /* Ensures it stays behind other elements */
+    }
+    .head{
+    width: 100%;
+    height:100%;
+}    
+.dropdown-Ambulance {
+    position: relative;
+    display: inline-block;
+    margin-right: 50px;
+}
+.dropdown-button-Ambulance {
+    background-color: #0073e6;
+    color: white;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.dropdown-button-Ambulance:hover {
+    background-color: #003d80;
+}
+.dropdown-content-Ambulance {
+    display: none;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    min-width: 200px;
+}
+.dropdown-content-Ambulance a {
+    color: black;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+.dropdown-content-Ambulance a i {
+    margin-right: 10px;
+    color: #007BFF;
+}
+.dropdown-content-Ambulance a:hover {
+    background-color: #f1f1f1;
+}
+.dropdown-Ambulance:hover .dropdown-content-Ambulance {
+    display: block;
+}
+.navbar{
+    height: 60px;
+    background-color: #003a70;
+    display: flex;
+    justify-content: center;
+   align-items: center;
+    color: white;
+    
+}
+.navbar2{
+    height: 110px;
+    background-color: white;
+    display:flex;
+    justify-content:space-between;
+    align-items: center;
+}
+.nav-logo{
+    height: 70px;
+    width: 100px;
+    margin-left: 10px;
+    margin-bottom: 5px;
+}
+.logo{
+    background-image: url("logo.jpg");
+    height:90px;
+    width: 150%;
+    background-size: cover;
+}
+.options{
+    width: 550px;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+.options i{
+    size: 15px;
+}
+
+    .heading {
+      /* background: #0073e6; */
+      color: black;
+      padding: 20px;
+      text-align: center;
+      /* margin-top: 45px;
+      font-size: 45px; */
+    }
+    .heading h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 500;
+    }
+    .container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .search-bar {
+      margin-bottom: 20px;
+      text-align: center;
+     
+    }
+    .search-bar input {
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .city-selection-bar {
+      margin: 20px 0;
+      text-align: center;
+   
+    }
+    .city-selection-bar select {
+      padding: 10px;
+      font-size: 16px;
+      width: 500px;
+      border: 2px solid #0073e6;
+      border-radius: 5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      margin: 15px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      background-color: #dfe4e9;
+      border: 4px solid #92bae2;
+      transition: transform 0.3s ease;
+      height: 350px;
+    }
+    .card:hover{
+      transform: scaleY(1.05);
+    }
+    .heading {
+      font-size: 30px;
+      font-weight: bold;
+      color: #010d1a;
+      margin: 0;
+      padding: 10px;
+    
+      position: relative;
+      height:100px;
+    }
+    .heading1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Adding opacity */
+      background: url('https://qondasystem.com/wp-content/uploads/2023/07/innovative-green-technologies-smart-systems-recycling-scaled.webp') no-repeat center/cover;
+      opacity: 0.5;
+      z-index: 1;
+    }
+    .heading2::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Adding opacity */
+      background: url('publicHealthMatrices.jpg') no-repeat center/cover;
+      opacity: 0.7;
+      z-index: 1;
+    }
+    .heading3::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Adding opacity */
+      background: url('https://imi.bg.ac.rs/wp-content/uploads/2023/12/Parasitology-Group.jpeg') no-repeat center/cover;
+      opacity: 0.5;
+      z-index: 1;
+    }
+    .heading4::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Adding opacity */
+      background: url('HealthInfrastructure.jpg') no-repeat center/cover;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    .heading5::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* Adding opacity */
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSccA8yQKlIOntFNi8CzGsl67gqtEobWXxeiw&s') no-repeat center/cover;
+      opacity: 0.6;
+      z-index: 1;
+    }
+   
+    .heading span {
+      position: relative;
+      z-index: 2; /* Ensures text appears on top of overlay */
+    }
+    hr {
+      border: none;
+      border-top: 2px solid #ddd;
+      margin: 10px 0;
+    }
+    .content {
+      padding: 10px;
+      background-color: #053c74;
+      color: #ddd;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+    li i {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+    #chart-container, #trend-chart-container, #new-chart-container, #new-trend-chart-container {
+      margin: 20px 0;
+      border-radius: 25px;
+      text-align: center;
+      /* background-color: rgb(241, 243, 245); */
+      background-color: #f9f9f9;
+      max-width: 800px;
+      width: 700px;
+      height: 400px;
+      color: black;
+      margin-left: 300px;
+    }
+
+    #chart, #trend-chart, #new-chart, #new-trend-chart {
+      width: 100%;
+      max-width: 800px;
+      
+      height: 400px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding:20px;
+}
+    #chart-container, #trend-chart-container, #innovative-chart-container, #air-quality-chart-container, #water-quality-chart-container, #health-statistics-chart-container {
+      margin: 20px 0;
+      margin-left: 300px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      height: 300px;
+      
+    }
+    canvas {
+      display: block;
+      margin: auto;
+      height: 300px; /* Increased the height of the canvas for better visibility */
+    }
+    #alert-box {
+      background-color: #f44336;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      display: none; /* Initially hidden */
+    }
+
+    #real-time {
+      background-color:#0073e6;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+      display: none;
+    }
+
+
+    .survey-section {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f7ecec;
+      text-align: center;
+      border: 2px solid #0073e6;
+    }
+
+    .survey-section textarea {
+      width: 80%;
+      height: 100px;
+      padding: 10px;
+      background-color: #cbcccf;
+    }
+
+    .survey-section button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #0073e6;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .survey-section button:hover {
+      background-color: #005bb5;
+    }
+
+    .footer{
+        height:300px; 
+        background-color: #131A22;
+        color: #fff;
+        text-align: center;
+        padding: 0;
+        font-size: 14px;
+        margin-top: 20px;
+        width: 100%;
+    }
+    .footer h2{
+      color: #0073e6;
+      
+    }
+  </style>
+</head>
+<body>
+  <header class="head">
+    <div class="navbar">
+         <div class="content1"><h1>Med4You is here at your service for 24 hours</h1> </div>
+    </div>
+    <div class="navbar2">
+    <div class="nav-logo">
+        <div class="logo"></div>
+    </div>
+        <div class="options">
+            <div class="dropdown-Ambulance">
+                <button class="dropdown-button-Ambulance"><i class="fa-solid fa-truck-medical"></i>   Book an Ambulance</button>
+                <div class="dropdown-content-Ambulance">
+                    <a href="tel:1234567890"><i class="fas fa-phone-alt"></i> 123-456-7890</a>
+                    <a href="tel:0987654321"><i class="fas fa-phone-alt"></i> 098-765-4321</a>
+                    <a href="tel:1122334455"><i class="fas fa-phone-alt"></i> 112-233-4455</a>
+                </div>
+            </div>
+            <div><i class="fa-solid fa-phone"> 8090812983</i></div>
+            <div><i class="fa-brands fa-whatsapp"> 9399857893</i></div>   
+        </div> 
+   </header> 
+  <header class="heading">
+    <h1>Health Monitoring In Urban Settings</h1>
+  </header>
+
+  <div class="container">
+    <!-- City Selection Bar -->
+    <div class="city-selection-bar">
+      <select id="city-select" onchange="changeCityData()">
+        <option value="">Select a City</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Kolkata">Kolkata</option>
+      </select>
+    </div>
+
+    <div class="grid">
+      <!-- Environmental Tracking Card -->
+      <div class="card" id="env-card">
+        <div class="heading heading1"><span>Environmental Tracking</span></div>
+        <hr>
+        <div class="content">
+          <ul>
+            <li><i class="fas fa-globe-americas"></i> Air Quality: <span id="air-quality">Loading...</span></li>
+            <li><i class="fas fa-tint"></i> Water Quality: <span id="water-quality">Loading...</span></li>
+            <li><i class="fas fa-volume-up"></i> Noise Levels: <span id="noise-levels">Loading...</span></li>
+            <!-- <li><i class="fas fa-trash-alt"></i> Waste Management: <span id="waste-management">Loading...</span></li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Public Health Metrics Card -->
+      <div class="card" id="health-card">
+        <div class="heading heading2"><span>Public Health Metrics</span></div>
+        <hr>
+        <div class="content">
+          <ul>
+            <!-- <li><i class="fas fa-virus"></i> COVID-19 Cases: <span id="covid-cases">Loading...</span></li>
+            <li><i class="fas fa-apple-alt"></i> Diabetes Cases: <span id="diabetes-cases">Loading...</span></li>
+            <li><i class="fas fa-lungs"></i> Asthma Cases: <span id="asthma-cases">Loading...</span></li> -->
+            <li><i class="fas fa-baby"></i> Birth Rates: <span id="birth-rates">Loading...</span></li>
+            <li><i class="fas fa-skull-crossbones"></i> Mortality Rates: <span id="mortality-rates">Loading...</span></li>
+            <li><i class="fas fa-users"></i> Population Density: <span id="pop-density">Loading...</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="heading heading3"><span>Diseases Statistics</span></div>
+        <hr>
+        <div class="content">
+          <ul>
+            <li><i class="fas fa-virus"></i> COVID-19 Cases: <span id="covid-cases">Loading...</span></li>
+            <li><i class="fas fa-apple-alt"></i> Diabetes Cases: <span id="diabetes-cases">Loading...</span></li>
+            <li><i class="fas fa-lungs"></i> Asthma Cases: <span id="asthma-cases">Loading...</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Healthcare Infrastructure Card -->
+      <div class="card" id="healthcare-card">
+        <div class="heading heading4"><span>Healthcare Infrastructure</span></div>
+        <hr>
+        <div class="content">
+          <ul>
+            <li><i class="fas fa-hospital"></i> Hospitals: <span id="hospitals">Loading...</span></li>
+            <li><i class="fas fa-stethoscope"></i> Clinics: <span id="clinics">Loading...</span></li>
+            <li><i class="fas fa-user-md"></i> Doctors: <span id="doctors">Loading...</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Community and Safety Metrics Card -->
+      <div class="card" id="community-card">
+        <div class="heading heading5"><span>Community and Safety Metrics</span></div>
+        <hr>
+        <div class="content">
+          <ul>
+            <li><i class="fas fa-shield-alt"></i> Crime Rate: <span id="crime-rate">Loading...</span></li>
+            <li><i class="fas fa-bicycle"></i> Traffic Incidents: <span id="traffic-incidents">Loading...</span></li>
+            <li><i class="fas fa-people-arrows"></i> Community Engagement: <span id="community-engagement">Loading...</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+   
+
+    <!-- Chart Containers -->
+     <!-- Existing Chart Container -->
+  <div id="chart-container">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <!-- Existing Trend Chart Container -->
+  <div id="trend-chart-container">
+    <canvas id="trend-chart"></canvas>
+  </div>
+
+  <!-- New Colorful Graph Containers -->
+  <div id="new-chart-container">
+    <canvas id="new-chart"></canvas>
+  </div>
+
+  <div id="new-trend-chart-container">
+    <canvas id="new-trend-chart"></canvas>
+</div>
+  <!-- Real-time Update Notification -->
+  <div id="real-time">Real-time data is now live!</div>
+
+  <!-- Alert Box -->
+  <div id="alert-box">Alert: Air quality levels in the selected city are critical!</div>
+
+  <!-- Map Container -->
+  <!-- <div class="map-container">
+    <div class="map" id="city-map">[Map Placeholder]</div>
+  </div>
+-->
+  <!-- Survey Section -->
+  <div class="survey-section">
+    <h3>Share Your Feedback</h3>
+    <textarea id="survey-text" placeholder="Enter your feedback or any observations here..."></textarea>
+    <button onclick="submitSurvey()">Submit Feedback</button>
+  </div>
+
+    
+    <div class="footer">
+      <div class="line">
+          <section id="contact" class="contact-section">
+              <h2>Contact Us</h2>
+              <p>Address: 123 Health St, Medical City</p>
+              <p>Phone: (123) 456-7890</p>
+              <p>Email: contact@MED 4 U.com</p>
+          </section>
+          <p>&copy; 2024 @Med 4 U. All rights reserved.</p>
+      </div>
+  </div>
+
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+       setInterval(function() {
+      document.getElementById('real-time').style.display = 'block'; // Display real-time update notification
+      // Logic for simulating data update can be added here
+    }, 10000); // Simulates real-time data update every 10 seconds
+
+    // Alert for critical values
+    function checkCriticalValues(city) {
+      const data = cityData[city];
+      if (data.airQuality === 'Poor' || data.waterQuality === 'Polluted') {
+        document.getElementById('alert-box').style.display = 'block'; // Show alert for critical levels
+      }
+    }
+
+    // // Map function placeholder (can be integrated with an actual map API like Google Maps)
+    // function initMap(city) {
+    //   document.getElementById('city-map').innerHTML = Map for ${city} (Placeholder);
+    //   // Actual map integration code should be added here
+    // }
+
+    // Survey submission function
+    function submitSurvey() {
+      const feedback = document.getElementById('survey-text').value;
+      alert(`Feedback Submitted: ${feedback}`);
+      // Logic for saving the feedback can be added here
+    }
+
+    // Export to CSV
+    function exportToCSV() {
+      const data = 'City,Air Quality,Water Quality,Noise Levels\nMumbai,Good,Clean,High\nDelhi,Poor,Polluted,Moderate'; // Example data
+      const blob = new Blob([data], { type: 'text/csv' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'health_data.csv';
+      link.click();
+    }
+
+    // Export to PDF
+    function exportToPDF() {
+      const doc = new jsPDF();
+      doc.text('Health Monitoring Report', 10, 10);
+      doc.text('City: Mumbai', 10, 20);
+      doc.text('Air Quality: Good', 10, 30);
+      doc.text('Water Quality: Clean', 10, 40);
+      doc.save('health_report.pdf');
+    }
+    // Existing Air Quality and Trend Charts
+    const airQualityData = {
+      labels: ['Delhi', 'Mumbai', 'Bangalore', 'Chennai', 'Kolkata'],
+      datasets: [{
+        label: 'Air Quality Index',
+        data: [150, 90, 70, 120, 95],
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        borderWidth: 1
+      }]
+    };
+    const trendData = {
+      labels: ['January', 'February', 'March', 'April', 'May'],
+      datasets: [{
+        label: 'Air Quality Trend',
+        data: [150, 130, 120, 110, 100],
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+      }]
+    };
+
+    // New Colorful Graph - Healthcare Cases
+    const newChartData = {
+      labels: ['COVID-19', 'Diabetes', 'Asthma', 'Heart Disease'],
+      datasets: [{
+        label: 'Healthcare Case Numbers',
+        data: [5000, 3000, 1500, 2000],
+        backgroundColor: ['#FF5733', '#33FF57', '#3357FF', '#FF33A6'],
+        borderColor: ['#FF5733', '#33FF57', '#3357FF', '#FF33A6'],
+        borderWidth: 1,
+        // fontSize: 30
+      }]
+    };
+
+    // New Colorful Trend Graph - Healthcare Trends
+    const newTrendChartData = {
+      labels: ['January', 'February', 'March', 'April', 'May'],
+      datasets: [{
+        label: 'Healthcare Case Trends',
+        data: [4000, 3500, 3200, 3100, 3000],
+        backgroundColor: 'rgba(255, 159, 64, 0.2)',
+        borderColor: 'rgba(255, 159, 64, 1)',
+        borderWidth: 1
+      }]
+    };
+
+    // Chart.js Configuration
+    new Chart(document.getElementById('new-chart'), {
+      type: 'bar',
+      data: newChartData,
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('new-trend-chart'), {
+      type: 'line',
+      data: newTrendChartData,
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    // Existing Charts Configuration
+    new Chart(document.getElementById('chart'), {
+      type: 'bar',
+      data: airQualityData,
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('trend-chart'), {
+      type: 'line',
+      data: trendData,
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+}});
+    // Data for each city
+    const cityData = {
+      Mumbai: {
+        airQuality: 'Good',
+        waterQuality: 'Clean',
+        noiseLevels: 'High',
+        wasteManagement: 'Efficient',
+        covidCases: '500 Cases',
+        diabetesCases: '2000 Cases',
+        asthmaCases: '300 Cases',
+        birthRates: '15/1000',
+        mortalityRates: '7/1000',
+        popDensity: '12000/sq km',
+        hospitals: '50 Hospitals',
+        clinics: '200 Clinics',
+        doctors: '3000 Doctors',
+        crimeRate: 'Moderate',
+        trafficIncidents: 'High',
+        communityEngagement: 'Active',
+      },
+      Delhi: {
+        airQuality: 'Poor',
+        waterQuality: 'Polluted',
+        noiseLevels: 'Moderate',
+        wasteManagement: 'Average',
+        covidCases: '1000 Cases',
+        diabetesCases: '3000 Cases',
+        asthmaCases: '500 Cases',
+        birthRates: '12/1000',
+        mortalityRates: '8/1000',
+        popDensity: '11000/sq km',
+        hospitals: '70 Hospitals',
+        clinics: '150 Clinics',
+        doctors: '3500 Doctors',
+        crimeRate: 'High',
+        trafficIncidents: 'Very High',
+        communityEngagement: 'Moderate',
+      },
+      Bangalore: {
+        airQuality: 'Good',
+        waterQuality: 'Clean',
+        noiseLevels: 'Low',
+        wasteManagement: 'Good',
+        covidCases: '200 Cases',
+        diabetesCases: '1500 Cases',
+        asthmaCases: '200 Cases',
+        birthRates: '18/1000',
+        mortalityRates: '6/1000',
+        popDensity: '8000/sq km',
+        hospitals: '30 Hospitals',
+        clinics: '100 Clinics',
+        doctors: '2000 Doctors',
+        crimeRate: 'Low',
+        trafficIncidents: 'Moderate',
+        communityEngagement: 'High',
+      },
+      Chennai: {
+        airQuality: 'Moderate',
+        waterQuality: 'Clean',
+        noiseLevels: 'Moderate',
+        wasteManagement: 'Efficient',
+        covidCases: '300 Cases',
+        diabetesCases: '1000 Cases',
+        asthmaCases: '100 Cases',
+        birthRates: '22/1000',
+        mortalityRates: '5/1000',
+        popDensity: '9000/sq km',
+        hospitals: '40 Hospitals',
+        clinics: '150 Clinics',
+        doctors: '2200 Doctors',
+        crimeRate: 'Low',
+        trafficIncidents: 'Moderate',
+        communityEngagement: 'Active',
+      },
+      Kolkata: {
+        airQuality: 'Poor',
+        waterQuality: 'Polluted',
+        noiseLevels: 'High',
+        wasteManagement: 'Poor',
+        covidCases: '600 Cases',
+        diabetesCases: '2500 Cases',
+        asthmaCases: '400 Cases',
+        birthRates: '14/1000',
+        mortalityRates: '9/1000',
+        popDensity: '13000/sq km',
+        hospitals: '60 Hospitals',
+        clinics: '180 Clinics',
+        doctors: '2800 Doctors',
+        crimeRate: 'Moderate',
+        trafficIncidents: 'High',
+        communityEngagement: 'Low',
+      }
+    };
+
+    function changeCityData() {
+      const city = document.getElementById('city-select').value;
+
+      if (city && cityData[city]) {
+        const data = cityData[city];
+
+        document.getElementById('air-quality').textContent = data.airQuality;
+        document.getElementById('water-quality').textContent = data.waterQuality;
+        document.getElementById('noise-levels').textContent = data.noiseLevels;
+
+        document.getElementById('covid-cases').textContent = data.covidCases;
+        document.getElementById('diabetes-cases').textContent = data.diabetesCases;
+        document.getElementById('asthma-cases').textContent = data.asthmaCases;
+
+        document.getElementById('birth-rates').textContent = data.birthRates;
+        document.getElementById('mortality-rates').textContent = data.mortalityRates;
+        document.getElementById('pop-density').textContent = data.popDensity;
+
+        document.getElementById('hospitals').textContent = data.hospitals;
+        document.getElementById('clinics').textContent = data.clinics;
+        document.getElementById('doctors').textContent = data.doctors;
+
+        document.getElementById('crime-rate').textContent = data.crimeRate;
+        document.getElementById('traffic-incidents').textContent = data.trafficIncidents;
+        document.getElementById('community-engagement').textContent = data.communityEngagement;
+
+        updateGraph(city); // Update graph with city-specific data
+      }
+    }
+
+    function updateGraph(city) {
+      const cityGraphs = {
+        Mumbai: [40, 60, 30],
+        Delhi: [20, 40, 60],
+        Bangalore: [50, 40, 30],
+        Chennai: [70, 30, 50],
+        Kolkata: [80, 50, 60],
+      };
+
+      const cityDataGraph = cityGraphs[city] || [0, 0, 0]; // Default data for graphs
+
+      const ctx = document.getElementById('innovativeChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Air Quality', 'Water Quality', 'Noise Levels'],
+          datasets: [{
+            label: 'Urban Health Monitoring',
+            data: cityDataGraph,
+            backgroundColor: ['#4caf50', '#2196f3', '#f44336'],
+            borderColor: ['#388e3c', '#1976d2', '#c62828'],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100, // Improved max value for better scale
+              stepSize: 10, // Clear intervals
+            }
+          },
+          responsive: true, // Makes chart responsive
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false, // Hides the legend to prevent clutter
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
